@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Angely-Sugar 線上衣櫃與原生 JS 互動試衣鏡：展示 Angely Gemini、極光之吻、星光祭典、紫丁香精靈與 Sugar Ribbon 五大系列，即時切換身高、裙撐蓬度與荷葉邊細節。">
+  <title>線上衣櫃與試穿｜Angely-Sugar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="./index.html" aria-label="Angely-Sugar 回到首頁">
+        <svg class="brand-logo-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M8 22C4 16 8 9 16 14C19 16 21 20 24 23C27 20 29 16 32 14C40 9 44 16 40 22C37 27 31 28 24 28C17 28 11 27 8 22Z" fill="#B5E2FA" stroke="#C95B7B" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M24 21C20 15 12 16 12 22C12 27 18 30 24 34C30 30 36 27 36 22C36 16 28 15 24 21Z" fill="#F7B2C4" stroke="#C95B7B" stroke-width="1.8"/>
+          <circle cx="24" cy="23" r="3.2" fill="#FFF9FB" stroke="#C95B7B" stroke-width="1.5"/>
+          <path d="M19 32L16 40L21 37M29 32L32 40L27 37" stroke="#C95B7B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </svg>
+        <span class="brand-logo-text">
+          <span>Angely-Sugar</span>
+          <span class="brand-logo-sub">ATELIER EST. 180 YEARS</span>
+        </span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">
+        <span aria-hidden="true">🎀</span>
+        <span>選單</span>
+      </button>
+
+      <nav id="primary-navigation" class="primary-nav" aria-label="主導覽選單">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="./index.html">首頁</a></li>
+          <li><a class="nav-link" href="./team.html">專業團隊</a></li>
+          <li><a class="nav-link active" href="./services.html" aria-current="page">線上衣櫃與試穿</a></li>
+          <li><a class="nav-link" href="./contact.html">實體工房與聯絡</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <span class="section-kicker">👗 線上衣櫃與互動試衣鏡 👗</span>
+        <h1>5 大代表系列一覽，細看每道荷葉邊與蕾絲走向</h1>
+        <p>
+          全站純展示不標示價格。每套作品均歷經 3 次立體剪裁打樣與 120 小時手工縫製，點擊任一禮服即可載入下方互動試衣鏡，預覽不同身形與裙撐蓬度的上身比例。
+        </p>
+      </div>
+    </section>
+
+    <hr class="lace-divider" aria-hidden="true">
+
+    <!-- 1. 經典代表衣櫃清單 (5 套) -->
+    <section class="section" aria-labelledby="wardrobe-heading">
+      <div class="container">
+        <header class="section-header reveal">
+          <span class="section-kicker">✦ 經典珍藏衣櫃 ✦</span>
+          <h2 id="wardrobe-heading" class="section-title">精選 5 大代表套裝系列</h2>
+          <p class="section-subtitle">
+            依舞台張力與治癒日常分類，可點擊篩選標籤或直接將喜歡的作品載入試衣鏡。
+          </p>
+        </header>
+
+        <div class="wardrobe-filter-bar" role="group" aria-label="系列分類篩選">
+          <button class="filter-pill is-active" type="button" data-filter="all">全部系列（5）</button>
+          <button class="filter-pill" type="button" data-filter="stage">舞台頂級稀有系列</button>
+          <button class="filter-pill" type="button" data-filter="healing">夢幻治癒甜美系列</button>
+        </div>
+
+        <div class="grid-3">
+          <!-- 1. Angely Gemini -->
+          <article class="marshmallow-card wardrobe-card reveal" data-category="stage">
+            <div class="portrait-frame">
+              <span class="ribbon-corner-badge">01 / Premium Rare</span>
+              <svg viewBox="0 0 300 400" role="img" aria-label="Angely Gemini 天使雙子座套裝 3:4 插畫">
+                <rect width="300" height="400" fill="#FFF7FA"/>
+                <circle cx="150" cy="185" r="108" fill="#FFE6F0"/>
+                <path d="M148 136C104 92 52 108 56 156C60 190 105 198 148 190Z" fill="#FFFFFF" stroke="#B5E2FA" stroke-width="2.5"/>
+                <path d="M152 136C196 92 248 108 244 156C240 190 195 198 152 190Z" fill="#FFFFFF" stroke="#F7B2C4" stroke-width="2.5"/>
+                <path d="M124 114H176L168 176H132Z" fill="#F7B2C4" stroke="#C95B7B" stroke-width="2"/>
+                <path d="M132 176C88 222 64 276 70 314C118 332 182 332 230 314C236 276 212 222 168 176Z" fill="#F7B2C4" stroke="#C95B7B" stroke-width="2"/>
+                <path d="M150 176V326" stroke="#B5E2FA" stroke-width="3" stroke-dasharray="6 4"/>
+                <path d="M76 292Q113 308 150 292Q187 308 224 292" fill="none" stroke="#FFFFFF" stroke-width="4"/>
+              </svg>
+            </div>
+            <div class="dress-card-body">
+              <div class="badge-row">
+                <span class="tag-badge tag-lavender">雙子座舞台系列</span>
+                <span class="tag-badge tag-mint">漸層軟緞</span>
+              </div>
+              <h3 class="dress-card-title">Angely Gemini（天使雙子座套裝）</h3>
+              <p class="dress-card-desc">以不對稱粉藍雙翼與星光緞帶交織出雙子星座的耀眼層次，適合舞台演出與重要登台時刻。</p>
+              <button class="btn btn-primary" type="button" data-load-dress="angely-gemini" style="width: 100%;">載入試衣鏡試穿</button>
+            </div>
+          </article>
+
+          <!-- 2. 極光之吻 -->
+          <article class="marshmallow-card wardrobe-card reveal" data-category="stage">
+            <div class="portrait-frame">
+              <span class="ribbon-corner-badge">02 / Starlight Legend</span>
+              <svg viewBox="0 0 300 400" role="img" aria-label="極光之吻 Aurora Kiss 3:4 插畫">
+                <rect width="300" height="400" fill="#F6FAFF"/>
+                <circle cx="150" cy="182" r="108" fill="#E4F5FE"/>
+                <path d="M148 128C98 86 44 104 48 154C52 192 98 202 148 194Z" fill="#FFFFFF" stroke="#F7B2C4" stroke-width="2.5"/>
+                <path d="M152 128C202 86 256 104 252 154C248 192 202 202 152 194Z" fill="#FFFFFF" stroke="#F7B2C4" stroke-width="2.5"/>
+                <path d="M126 112H174L168 176H132Z" fill="#FFF9FB" stroke="#C95B7B" stroke-width="2"/>
+                <path d="M132 176C92 216 62 276 68 318C115 336 185 336 232 318C238 276 208 216 168 176Z" fill="#FFE3EC" stroke="#C95B7B" stroke-width="2"/>
+                <path d="M90 250Q150 272 210 250" fill="none" stroke="#B5E2FA" stroke-width="4"/>
+                <path d="M74 294Q112 312 150 294Q188 312 226 294" fill="none" stroke="#FFFFFF" stroke-width="5"/>
+              </svg>
+            </div>
+            <div class="dress-card-body">
+              <div class="badge-row">
+                <span class="tag-badge tag-mint">經典輕紗蕾絲</span>
+                <span class="tag-badge tag-lavender">星光傳奇</span>
+              </div>
+              <h3 class="dress-card-title">極光之吻（Aurora Kiss）</h3>
+              <p class="dress-card-desc">星宮莓最具代表性的純潔羽翼禮服，多層細密荷葉邊搭配珍珠與奶油碎花蕾絲，輕盈如夢。</p>
+              <button class="btn btn-primary" type="button" data-load-dress="aurora-kiss" style="width: 100%;">載入試衣鏡試穿</button>
+            </div>
+          </article>
+
+          <!-- 3. 星光祭典 -->
+          <article class="marshmallow-card wardrobe-card reveal" data-category="stage">
+            <div class="portrait-frame">
+              <span class="ribbon-corner-badge">03 / Festival Special</span>
+              <svg viewBox="0 0 300 400" role="img" aria-label="星光祭典 Star Festival 3:4 插畫">
+                <rect width="300" height="400" fill="#FFF9F4"/>
+                <circle cx="150" cy="182" r="108" fill="#FDE9F1"/>
+                <path d="M148 134C108 102 64 118 68 160C72 192 108 200 148 190Z" fill="#FFFFFF" stroke="#B5E2FA" stroke-width="2.5"/>
+                <path d="M152 134C192 102 236 118 232 160C228 192 192 200 152 190Z" fill="#FFFFFF" stroke="#B5E2FA" stroke-width="2.5"/>
+                <path d="M126 112H174L168 176H132Z" fill="#B5E2FA" stroke="#C95B7B" stroke-width="2"/>
+                <path d="M132 176C90 218 64 274 70 314C118 332 182 332 230 314C236 274 210 218 168 176Z" fill="#FFF2F6" stroke="#C95B7B" stroke-width="2"/>
+                <path d="M150 206L155 218L168 219L158 227L161 240L150 233L139 240L142 227L132 219L145 218Z" fill="#F7B2C4" stroke="#C95B7B" stroke-width="1.5"/>
+                <path d="M78 294Q114 310 150 294Q186 310 222 294" fill="none" stroke="#B5E2FA" stroke-width="5"/>
+              </svg>
+            </div>
+            <div class="dress-card-body">
+              <div class="badge-row">
+                <span class="tag-badge tag-lavender">祭典限定系列</span>
+                <span class="tag-badge tag-mint">雪紡星芒</span>
+              </div>
+              <h3 class="dress-card-title">星光祭典（Star Festival）</h3>
+              <p class="dress-card-desc">將夜空星星波點與晴空藍緞帶融入澎湃雪紡裙擺，為祭典與大型畢業舞會增添璀璨儀式感。</p>
+              <button class="btn btn-primary" type="button" data-load-dress="star-festival" style="width: 100%;">載入試衣鏡試穿</button>
+            </div>
+          </article>
+
+          <!-- 4. 紫丁香精靈 -->
+          <article class="marshmallow-card wardrobe-card reveal" data-category="healing">
+            <div class="portrait-frame">
+              <span class="ribbon-corner-badge">04 / Movie Edition</span>
+              <svg viewBox="0 0 300 400" role="img" aria-label="紫丁香精靈 Lilac Fairy 3:4 插畫">
+                <rect width="300" height="400" fill="#FAF6FF"/>
+                <circle cx="150" cy="182" r="108" fill="#EFE4FB"/>
+                <path d="M148 134C106 98 60 116 64 158C68 192 108 198 148 188Z" fill="#FFFFFF" stroke="#DFCCF2" stroke-width="2.5"/>
+                <path d="M152 134C194 98 240 116 236 158C232 192 192 198 152 188Z" fill="#FFFFFF" stroke="#DFCCF2" stroke-width="2.5"/>
+                <path d="M126 112H174L168 176H132Z" fill="#DFCCF2" stroke="#C95B7B" stroke-width="2"/>
+                <path d="M132 176C94 218 70 274 74 314C120 330 180 330 226 314C230 274 206 218 168 176Z" fill="#E9D8FA" stroke="#C95B7B" stroke-width="2"/>
+                <path d="M84 268Q117 284 150 268Q183 284 216 268" fill="none" stroke="#FFFFFF" stroke-width="4"/>
+                <circle cx="122" cy="236" r="5" fill="#F7B2C4"/>
+                <circle cx="178" cy="236" r="5" fill="#C7EFE0"/>
+              </svg>
+            </div>
+            <div class="dress-card-body">
+              <div class="badge-row">
+                <span class="tag-badge tag-lavender">淡紫精靈系列</span>
+                <span class="tag-badge tag-mint">軟緞花瓣褶</span>
+              </div>
+              <h3 class="dress-card-title">紫丁香精靈（Lilac Fairy）</h3>
+              <p class="dress-card-desc">柔和低飽和淡紫雪紡搭配花瓣形荷葉邊縫線，在輕熟上班族與紀念日收藏中深受喜愛。</p>
+              <button class="btn btn-primary" type="button" data-load-dress="lilac-fairy" style="width: 100%;">載入試衣鏡試穿</button>
+            </div>
+          </article>
+
+          <!-- 5. Sugar Ribbon -->
+          <article class="marshmallow-card wardrobe-card reveal" data-category="healing">
+            <div class="portrait-frame">
+              <span class="ribbon-corner-badge">05 / Sweet Daily</span>
+              <svg viewBox="0 0 300 400" role="img" aria-label="Sugar Ribbon 糖果緞帶套裝 3:4 插畫">
+                <rect width="300" height="400" fill="#FFF8FB"/>
+                <circle cx="150" cy="182" r="108" fill="#E6F8F1"/>
+                <path d="M148 142C116 118 82 132 86 164C90 190 118 194 148 186Z" fill="#FFFFFF" stroke="#C7EFE0" stroke-width="2.5"/>
+                <path d="M152 142C184 118 218 132 214 164C210 190 182 194 152 186Z" fill="#FFFFFF" stroke="#C7EFE0" stroke-width="2.5"/>
+                <path d="M126 116H174L168 176H132Z" fill="#FFF9FB" stroke="#C95B7B" stroke-width="2"/>
+                <path d="M132 176C98 218 80 272 84 310C124 324 176 324 216 310C220 272 202 218 168 176Z" fill="#F7B2C4" stroke="#C95B7B" stroke-width="2"/>
+                <path d="M150 176C136 160 114 166 120 182C124 192 140 186 150 178C160 186 176 192 180 182C186 166 164 160 150 176Z" fill="#C7EFE0" stroke="#C95B7B" stroke-width="1.5"/>
+                <path d="M90 288Q120 302 150 288Q180 302 210 288" fill="none" stroke="#FFFFFF" stroke-width="4"/>
+              </svg>
+            </div>
+            <div class="dress-card-body">
+              <div class="badge-row">
+                <span class="tag-badge tag-mint">蓬鬆睡衣感針織</span>
+                <span class="tag-badge tag-lavender">日常約會首選</span>
+              </div>
+              <h3 class="dress-card-title">Sugar Ribbon（糖果緞帶套裝）</h3>
+              <p class="dress-card-desc">融入毛絨軟針織與薄荷粉糖果蝴蝶結，即使不加硬裙撐也能穿出宛如雲朵擁抱的溫柔日常感。</p>
+              <button class="btn btn-primary" type="button" data-load-dress="sugar-ribbon" style="width: 100%;">載入試衣鏡試穿</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <hr class="lace-divider" aria-hidden="true">
+
+    <!-- 2. 原生 JS 互動試衣鏡 -->
+    <section id="fitting-mirror" class="section" aria-labelledby="mirror-heading">
+      <div class="container">
+        <header class="section-header reveal">
+          <span class="section-kicker">🪞 純原生 JS 互動試衣鏡 🪞</span>
+          <h2 id="mirror-heading" class="section-title">線上模擬材質、縫線與裙撐蓬度比例</h2>
+          <p class="section-subtitle">
+            依序切換款式、身高身形、裙撐蓬度與細節視角，即時確認荷葉邊縫線走向、蕾絲細緻度與您的身形搭配建議。
+          </p>
+        </header>
+
+        <div class="fitting-mirror-shell reveal">
+          <div class="mirror-stage">
+            <div class="mirror-frame">
+              <div id="mirror-svg-stage" class="portrait-frame" aria-live="polite">
+                <!-- 由 script.js 動態更新 SVG，此處提供初始結構 -->
+                <svg viewBox="0 0 300 400" role="img" aria-label="互動試衣鏡預覽畫面">
+                  <rect width="300" height="400" fill="#FFF9FB"/>
+                </svg>
+              </div>
+              <div id="mirror-caption" class="mirror-caption-bar">
+                正在預覽：<strong>Angely Gemini（天使雙子座套裝）</strong>｜正面全身 3:4
+              </div>
+            </div>
+          </div>
+
+          <div class="mirror-controls">
+            <!-- 控制 1：禮服款式 -->
+            <div class="control-group">
+              <p class="control-label">1. 選擇禮服款式</p>
+              <div class="option-pills" role="group" aria-label="選擇禮服款式">
+                <button class="mirror-option-btn is-selected" type="button" data-control="dress" data-value="angely-gemini">Angely Gemini</button>
+                <button class="mirror-option-btn" type="button" data-control="dress" data-value="aurora-kiss">極光之吻</button>
+                <button class="mirror-option-btn" type="button" data-control="dress" data-value="star-festival">星光祭典</button>
+                <button class="mirror-option-btn" type="button" data-control="dress" data-value="lilac-fairy">紫丁香精靈</button>
+                <button class="mirror-option-btn" type="button" data-control="dress" data-value="sugar-ribbon">Sugar Ribbon</button>
+              </div>
+            </div>
+
+            <!-- 控制 2：身高／身形參考 -->
+            <div class="control-group">
+              <p class="control-label">2. 身高／身形參考</p>
+              <div class="option-pills" role="group" aria-label="身高身形參考">
+                <button class="mirror-option-btn" type="button" data-control="height" data-value="155">155cm 纖細</button>
+                <button class="mirror-option-btn is-selected" type="button" data-control="height" data-value="162">162cm 標準</button>
+                <button class="mirror-option-btn" type="button" data-control="height" data-value="168">168cm 高挑</button>
+              </div>
+            </div>
+
+            <!-- 控制 3：裙撐蓬度切換 -->
+            <div class="control-group">
+              <p class="control-label">3. 裙撐蓬度選擇</p>
+              <div class="option-pills" role="group" aria-label="裙撐蓬度選擇">
+                <button class="mirror-option-btn" type="button" data-control="puff" data-value="natural">自然垂墜（無裙撐）</button>
+                <button class="mirror-option-btn is-selected" type="button" data-control="puff" data-value="classic">經典甜美蓬（1 層紗）</button>
+                <button class="mirror-option-btn" type="button" data-control="puff" data-value="stage">舞台華麗蓬（多層硬紗）</button>
+              </div>
+            </div>
+
+            <!-- 控制 4：細節視角切換 -->
+            <div class="control-group">
+              <p class="control-label">4. 細節視角切換</p>
+              <div class="option-pills" role="group" aria-label="細節視角切換">
+                <button class="mirror-option-btn is-selected" type="button" data-control="view" data-value="front">正面全身 3:4</button>
+                <button class="mirror-option-btn" type="button" data-control="view" data-value="lace">荷葉邊縫線與蕾絲微距</button>
+                <button class="mirror-option-btn" type="button" data-control="view" data-value="wings">背面天使羽翼設計</button>
+              </div>
+            </div>
+
+            <!-- 合身度與材質建議輸出框 -->
+            <div id="mirror-advice" class="fit-advice-box" aria-live="polite">
+              <h3>✨ 專屬試穿建議與工藝解析</h3>
+              <p id="advice-fabric"></p>
+              <p id="advice-stitch"></p>
+              <p id="advice-fit"></p>
+            </div>
+
+            <div class="btn-group">
+              <a class="btn btn-primary" href="./contact.html">帶著此試穿搭配前往諮詢／通路</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">Angely-Sugar</h2>
+          <p style="margin: 0; font-size: 0.93rem;">
+            「天使的溫柔羽翼包裹著少女」——傳承 180 年的 Sweet Lolita 與可愛系高級訂製工藝，純展示官網不標示價格。
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">品牌導覽</h2>
+          <ul class="footer-links">
+            <li><a href="./index.html">首頁（品牌故事與工藝）</a></li>
+            <li><a href="./team.html">專業團隊（天羽飛鳥與繆思）</a></li>
+            <li><a href="./services.html">線上衣櫃與互動試衣鏡</a></li>
+            <li><a href="./contact.html">實體工房與聯絡諮詢</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">夢幻山丘工房資訊</h2>
+          <ul class="footer-links">
+            <li>店名：Angely Sugar</li>
+            <li>地址：夢幻山丘工房（星光市夢幻山丘 1 號）</li>
+            <li>營業時間：不固定（依官網最新公告通知）</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p style="margin: 0;">© Angely-Sugar Brand Showcase. Crafted with HTML5, CSS3 &amp; Vanilla JavaScript.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

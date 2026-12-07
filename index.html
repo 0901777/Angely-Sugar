@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Angely-Sugar 官方形象網站：180 年 Sweet Lolita 與可愛系高級訂製工藝，以天使的溫柔羽翼包裹著少女，提供線上衣櫃與互動試衣鏡體驗。">
+  <title>Angely-Sugar｜天使的溫柔羽翼包裹著少女</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="./index.html" aria-label="Angely-Sugar 回到首頁">
+        <svg class="brand-logo-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M8 22C4 16 8 9 16 14C19 16 21 20 24 23C27 20 29 16 32 14C40 9 44 16 40 22C37 27 31 28 24 28C17 28 11 27 8 22Z" fill="#B5E2FA" stroke="#C95B7B" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M24 21C20 15 12 16 12 22C12 27 18 30 24 34C30 30 36 27 36 22C36 16 28 15 24 21Z" fill="#F7B2C4" stroke="#C95B7B" stroke-width="1.8"/>
+          <circle cx="24" cy="23" r="3.2" fill="#FFF9FB" stroke="#C95B7B" stroke-width="1.5"/>
+          <path d="M19 32L16 40L21 37M29 32L32 40L27 37" stroke="#C95B7B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </svg>
+        <span class="brand-logo-text">
+          <span>Angely-Sugar</span>
+          <span class="brand-logo-sub">ATELIER EST. 180 YEARS</span>
+        </span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">
+        <span aria-hidden="true">🎀</span>
+        <span>選單</span>
+      </button>
+
+      <nav id="primary-navigation" class="primary-nav" aria-label="主導覽選單">
+        <ul class="nav-list">
+          <li><a class="nav-link active" href="./index.html" aria-current="page">首頁</a></li>
+          <li><a class="nav-link" href="./team.html">專業團隊</a></li>
+          <li><a class="nav-link" href="./services.html">線上衣櫃與試穿</a></li>
+          <li><a class="nav-link" href="./contact.html">實體工房與聯絡</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. Hero 夢幻主視覺區 -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="hero-floating-layer" id="hero-floating-layer" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="section-kicker">✦ 180 年甜美工藝傳承 ✦</span>
+          <h1 id="hero-heading" class="hero-title">
+            以<span class="highlight-pink">天使的溫柔羽翼</span><br>
+            輕柔包裹每位閃耀少女
+          </h1>
+          <p class="hero-lead">
+            Angely-Sugar 誕生於「放大少女本身獨有魅力」的初衷。我們將輕紗、雪紡、軟緞與多層手工蕾絲縫入每一道褶襉，讓每套禮服都像雲朵與居家睡衣般蓬鬆柔軟，在約會、舞台與每個重要時刻治癒人心。
+          </p>
+          <div class="hero-pill-highlights">
+            <span class="tag-badge tag-mint">純手繪細緻蕾絲</span>
+            <span class="tag-badge tag-lavender">靈感制不定期限量</span>
+            <span class="tag-badge tag-sky">3:4 互動試衣鏡</span>
+          </div>
+          <div class="btn-group">
+            <a class="btn btn-primary" href="./services.html">進入線上衣櫃與試穿</a>
+            <a class="btn btn-secondary" href="./team.html">認識天羽設計團隊</a>
+          </div>
+        </div>
+
+        <figure class="marshmallow-card hero-visual-card">
+          <div class="portrait-frame">
+            <span class="ribbon-corner-badge">Signature Look 3:4</span>
+            <svg viewBox="0 0 300 400" role="img" aria-label="Angely-Sugar 經典天使羽翼與蝴蝶結粉嫩禮服主視覺插畫">
+              <defs>
+                <linearGradient id="heroBg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#FFF9FB"/>
+                  <stop offset="55%" stop-color="#FFE6EE"/>
+                  <stop offset="100%" stop-color="#E4F5FE"/>
+                </linearGradient>
+                <linearGradient id="heroSkirt" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#FFF9FB"/>
+                  <stop offset="60%" stop-color="#F7B2C4"/>
+                  <stop offset="100%" stop-color="#F29CB4"/>
+                </linearGradient>
+              </defs>
+              <rect width="300" height="400" fill="url(#heroBg)"/>
+              <!-- 環形蝴蝶結與珍珠畫框 -->
+              <rect x="16" y="16" width="268" height="368" rx="22" fill="none" stroke="#F7B2C4" stroke-width="2" stroke-dasharray="6 5"/>
+              <circle cx="36" cy="40" r="4" fill="#FFFFFF" stroke="#F7B2C4" stroke-width="1.2"/>
+              <circle cx="264" cy="40" r="4" fill="#FFFFFF" stroke="#F7B2C4" stroke-width="1.2"/>
+              <circle cx="36" cy="360" r="4" fill="#FFFFFF" stroke="#B5E2FA" stroke-width="1.2"/>
+              <circle cx="264" cy="360" r="4" fill="#FFFFFF" stroke="#B5E2FA" stroke-width="1.2"/>
+              <!-- 背後天使羽翼 -->
+              <path d="M148 135C110 86 42 88 38 142C36 175 72 195 104 202C72 204 54 226 68 248C86 270 124 252 148 220Z" fill="#FFFFFF" stroke="#B5E2FA" stroke-width="2.5"/>
+              <path d="M152 135C190 86 258 88 262 142C264 175 228 195 196 202C228 204 246 226 232 248C214 270 176 252 152 220Z" fill="#FFFFFF" stroke="#B5E2FA" stroke-width="2.5"/>
+              <!-- 人台與上衣緊身胸衣 -->
+              <line x1="150" y1="315" x2="150" y2="365" stroke="#C95B7B" stroke-width="3"/>
+              <ellipse cx="150" cy="366" rx="34" ry="8" fill="#F7B2C4" opacity="0.55"/>
+              <path d="M126 112C126 100 174 100 174 112L168 175H132Z" fill="#F7B2C4" stroke="#C95B7B" stroke-width="2"/>
+              <path d="M132 122Q150 135 168 122" fill="none" stroke="#FFF9FB" stroke-width="3" stroke-linecap="round"/>
+              <!-- 蓬鬆多層蕾絲荷葉邊裙擺 -->
+              <path d="M130 175C95 212 66 266 64 304C102 325 198 325 236 304C234 266 205 212 170 175Z" fill="url(#heroSkirt)" stroke="#C95B7B" stroke-width="2"/>
+              <path d="M72 284Q92 298 112 284Q131 298 150 284Q169 298 188 284Q208 298 228 284" fill="none" stroke="#FFF9FB" stroke-width="4" stroke-linecap="round"/>
+              <path d="M84 248Q106 262 128 248Q150 262 172 248Q194 262 216 248" fill="none" stroke="#B5E2FA" stroke-width="3" stroke-linecap="round"/>
+              <!-- 胸前大緞面蝴蝶結 -->
+              <path d="M150 176C134 156 106 160 112 182C116 196 138 190 150 180C162 190 184 196 188 182C194 160 166 156 150 176Z" fill="#C95B7B"/>
+              <circle cx="150" cy="178" r="6" fill="#FFF9FB"/>
+              <path d="M144 184L134 218M156 184L166 218" stroke="#C95B7B" stroke-width="3" stroke-linecap="round"/>
+              <!-- 星星與愛心光點裝飾 -->
+              <path d="M72 86L75 94L83 97L75 100L72 108L69 100L61 97L69 94Z" fill="#B5E2FA"/>
+              <path d="M226 76L229 83L236 86L229 89L226 96L223 89L216 86L223 83Z" fill="#F7B2C4"/>
+              <path d="M150 74C146 68 136 70 138 78C140 84 150 90 150 90C150 90 160 84 162 78C164 70 154 68 150 74Z" fill="#F7B2C4"/>
+            </svg>
+          </div>
+          <figcaption class="dress-card-body">
+            <div class="badge-row">
+              <span class="tag-badge tag-pink">嬰兒粉軟緞</span>
+              <span class="tag-badge tag-sky">晴空天使羽翼</span>
+            </div>
+            <p class="dress-card-desc" style="margin-top: 0.6rem; margin-bottom: 0;">
+              多層立體荷葉邊與柔霧輕紗層疊，打造如雲朵包裹般的舞台級蓬鬆輪廓。
+            </p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <hr class="lace-divider" aria-hidden="true">
+
+    <!-- 2. 180 年品牌故事與工藝數字牆 -->
+    <section class="section" aria-labelledby="craft-heading">
+      <div class="container">
+        <header class="section-header reveal">
+          <span class="section-kicker">♡ 百年故事與工藝標準 ♡</span>
+          <h2 id="craft-heading" class="section-title">180 年不變的初心：只為努力綻放光芒的少女</h2>
+          <p class="section-subtitle">
+            在天羽飛鳥的工房裡，天使不會隨意降臨；每一寸蕾絲與荷葉邊，都只為回應少女真摯的努力而生。官網採純形象展示，不以價格衡量夢想。
+          </p>
+        </header>
+
+        <div class="grid-4">
+          <article class="marshmallow-card stat-card reveal">
+            <div class="stat-icon" aria-hidden="true">🕊️</div>
+            <p class="stat-number">180 年</p>
+            <h3 class="stat-label">百年品牌歷史</h3>
+            <p class="stat-desc">跨越世紀的 Sweet Lolita 美學傳承，守護純真、溫柔與夢想的起點。</p>
+          </article>
+
+          <article class="marshmallow-card stat-card reveal">
+            <div class="stat-icon" aria-hidden="true">✨</div>
+            <p class="stat-number">靈感限量</p>
+            <h3 class="stat-label">每年件數不固定</h3>
+            <p class="stat-desc">拒絕商業量產，全數視首席設計師天羽飛鳥的創作靈感不定期發布。</p>
+          </article>
+
+          <article class="marshmallow-card stat-card reveal">
+            <div class="stat-icon" aria-hidden="true">✂️</div>
+            <p class="stat-number">3 次</p>
+            <h3 class="stat-label">立體剪裁打樣</h3>
+            <p class="stat-desc">嚴格校準肩線、高腰比例與荷葉邊縫線走向，讓不同身形皆顯輕盈。</p>
+          </article>
+
+          <article class="marshmallow-card stat-card reveal">
+            <div class="stat-icon" aria-hidden="true">🪡</div>
+            <p class="stat-number">120 小時</p>
+            <h3 class="stat-label">手工縫製蕾絲與羽翼</h3>
+            <p class="stat-desc">以輕紗、雪紡、毛絨與軟緞手工層疊縫製，觸感如居家睡衣般柔和。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <hr class="lace-divider" aria-hidden="true">
+
+    <!-- 3. 精選代表禮服預覽 -->
+    <section class="section" aria-labelledby="featured-heading">
+      <div class="container">
+        <header class="section-header reveal">
+          <span class="section-kicker">★ 經典舞台實績 ★</span>
+          <h2 id="featured-heading" class="section-title">星宮莓演繹之經典代表禮服</h2>
+          <p class="section-subtitle">
+            在星光學園的奇蹟舞台上綻放光芒的兩套傳奇作品，點擊即可前往線上衣櫃與互動試衣鏡細看材質與蓬度比例。
+          </p>
+        </header>
+
+        <div class="grid-2">
+          <article class="marshmallow-card reveal">
+            <div class="portrait-frame">
+              <span class="ribbon-corner-badge">Premium Rare</span>
+              <svg viewBox="0 0 300 400" role="img" aria-label="Angely Gemini 天使雙子座套裝 3:4 示意圖">
+                <rect width="300" height="400" fill="#FFF7FA"/>
+                <circle cx="150" cy="185" r="115" fill="#FFE6F0" opacity="0.7"/>
+                <path d="M148 138C105 90 52 105 56 155C60 190 105 198 148 190Z" fill="#FFFFFF" stroke="#B5E2FA" stroke-width="2.5"/>
+                <path d="M152 138C195 90 248 105 244 155C240 190 195 198 152 190Z" fill="#FFFFFF" stroke="#F7B2C4" stroke-width="2.5"/>
+                <path d="M124 114H176L168 176H132Z" fill="#F7B2C4" stroke="#C95B7B" stroke-width="2"/>
+                <path d="M132 176C90 220 68 274 72 314C120 330 180 330 228 314C232 274 210 220 168 176Z" fill="#F7B2C4" stroke="#C95B7B" stroke-width="2"/>
+                <path d="M150 176C150 220 150 278 150 326" stroke="#B5E2FA" stroke-width="3" stroke-dasharray="6 4"/>
+                <path d="M78 292Q114 308 150 292Q186 308 222 292" fill="none" stroke="#FFFFFF" stroke-width="4"/>
+                <circle cx="110" cy="245" r="7" fill="#B5E2FA"/>
+                <circle cx="190" cy="245" r="7" fill="#FFFFFF" stroke="#F7B2C4" stroke-width="2"/>
+              </svg>
+            </div>
+            <div class="dress-card-body">
+              <div class="badge-row">
+                <span class="tag-badge tag-lavender">雙子座舞台系列</span>
+                <span class="tag-badge tag-mint">漸層軟緞 × 雙翼</span>
+              </div>
+              <h3 class="dress-card-title">Angely Gemini（天使雙子座套裝）</h3>
+              <p class="dress-card-desc">
+                為雙人舞台打造的星座頂級禮服，粉藍與蜜桃粉雙翼左右對稱呼應，搭配大面積緞帶與立體蝴蝶結。
+              </p>
+              <ul class="dress-meta-list">
+                <li><strong>布料材質</strong>：雙色光澤軟緞＋霧面雪紡外層</li>
+                <li><strong>推薦裙撐</strong>：舞台華麗蓬（多層硬紗，展現飽和扇形）</li>
+              </ul>
+              <a class="btn btn-primary" href="./services.html#fitting-mirror">在試衣鏡預覽此款</a>
+            </div>
+          </article>
+
+          <article class="marshmallow-card reveal">
+            <div class="portrait-frame">
+              <span class="ribbon-corner-badge">Starlight Legend</span>
+              <svg viewBox="0 0 300 400" role="img" aria-label="極光之吻 Aurora Kiss 套裝 3:4 示意圖">
+                <rect width="300" height="400" fill="#F6FAFF"/>
+                <circle cx="150" cy="180" r="118" fill="#E4F5FE" opacity="0.8"/>
+                <path d="M148 128C98 84 44 102 48 152C52 192 98 202 148 194Z" fill="#FFFFFF" stroke="#F7B2C4" stroke-width="2.5"/>
+                <path d="M152 128C202 84 256 102 252 152C248 192 202 202 152 194Z" fill="#FFFFFF" stroke="#F7B2C4" stroke-width="2.5"/>
+                <path d="M126 112H174L168 176H132Z" fill="#FFF9FB" stroke="#C95B7B" stroke-width="2"/>
+                <path d="M132 176C92 216 62 276 68 318C115 336 185 336 232 318C238 276 208 216 168 176Z" fill="#FFE3EC" stroke="#C95B7B" stroke-width="2"/>
+                <path d="M90 250Q150 272 210 250" fill="none" stroke="#B5E2FA" stroke-width="4" stroke-linecap="round"/>
+                <path d="M74 294Q112 312 150 294Q188 312 226 294" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+                <path d="M150 174C136 158 112 164 118 182C122 194 140 186 150 178C160 186 178 194 182 182C188 164 164 158 150 174Z" fill="#B5E2FA" stroke="#C95B7B" stroke-width="1.5"/>
+              </svg>
+            </div>
+            <div class="dress-card-body">
+              <div class="badge-row">
+                <span class="tag-badge tag-mint">星光女王典藏</span>
+                <span class="tag-badge tag-lavender">輕紗蕾絲層疊</span>
+              </div>
+              <h3 class="dress-card-title">極光之吻（Aurora Kiss）</h3>
+              <p class="dress-card-desc">
+                Angely-Sugar 最具代表性的純白與櫻粉極光裙裝，多層細密蕾絲荷葉邊隨步伐輕柔晃動，如羽毛般輕盈。
+              </p>
+              <ul class="dress-meta-list">
+                <li><strong>布料材質</strong>：極細輕紗＋高密度奶油碎花蕾絲</li>
+                <li><strong>推薦裙撐</strong>：經典甜美蓬（1 層紗，兼顧日常與舞台）</li>
+              </ul>
+              <a class="btn btn-primary" href="./services.html#fitting-mirror">在試衣鏡預覽此款</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <hr class="lace-divider" aria-hidden="true">
+
+    <!-- 4. 線上商城與實體門市快速導流區 -->
+    <section class="section" aria-labelledby="cta-heading">
+      <div class="container">
+        <div class="cta-banner reveal">
+          <span class="section-kicker">🕊️ 線上導流與夢幻山丘工房 🕊️</span>
+          <h2 id="cta-heading">確認心儀布料與身形比例後，選擇您的體驗方式</h2>
+          <p>
+            您可以先透過純原生互動試衣鏡查看 5 大系列與裙撐蓬度，再前往聯絡頁選擇合作線上選品通路，或查看夢幻山丘工房最新公告資訊與預約諮詢。
+          </p>
+          <div class="btn-group">
+            <a class="btn btn-primary" href="./services.html">前往線上衣櫃（5 大系列）</a>
+            <a class="btn btn-sky" href="./contact.html">前往通路導流與工房地址</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">Angely-Sugar</h2>
+          <p style="margin: 0; font-size: 0.93rem;">
+            「天使的溫柔羽翼包裹著少女」——傳承 180 年的 Sweet Lolita 與可愛系高級訂製工藝，純展示官網不標示價格。
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title">品牌導覽</h2>
+          <ul class="footer-links">
+            <li><a href="./index.html">首頁（品牌故事與工藝）</a></li>
+            <li><a href="./team.html">專業團隊（天羽飛鳥與繆思）</a></li>
+            <li><a href="./services.html">線上衣櫃與互動試衣鏡</a></li>
+            <li><a href="./contact.html">實體工房與聯絡諮詢</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">夢幻山丘工房資訊</h2>
+          <ul class="footer-links">
+            <li>店名：Angely Sugar</li>
+            <li>地址：夢幻山丘工房（星光市夢幻山丘 1 號）</li>
+            <li>營業時間：不固定（依官網最新公告通知）</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p style="margin: 0;">© Angely-Sugar Brand Showcase. Crafted with HTML5, CSS3 &amp; Vanilla JavaScript.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
