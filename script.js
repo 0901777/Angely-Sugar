@@ -201,9 +201,9 @@ function initArcadeCoordSystem() {
   const SETS = {
     "angely-gemini": {
       id: "angely-gemini",
-      name: "Angely Gemini（天使雙子座）",
+      name: "天使雙子座（Angely Gemini）",
       appealName: "Angely Gemini Special Appeal！",
-      dressImg: "./images/cabinet-gemini.jpg",
+      dressImg: "./images/dress-gemini.jpg",
       cabinetImg: "./images/cabinet-gemini.jpg",
       craft: "採用雙色光澤軟緞與對稱斜角荷葉邊縫線，歷經 3 次立體打樣與 120 小時手工縫製雙子羽翼。",
       prefix: "gemini",
