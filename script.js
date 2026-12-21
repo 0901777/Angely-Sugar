@@ -221,7 +221,7 @@ function initArcadeCoordSystem() {
     },
     "star-festival": {
       id: "star-festival",
-      name: "星光祭典（Star Festival）",
+      name: "極光星慶（Star Festival）",
       appealName: "Star Festival Miracle Appeal！",
       dressImg: "./images/dress-festival.jpg",
       cabinetImg: "./images/cabinet-festival.jpg",
