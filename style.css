@@ -433,6 +433,8 @@ textarea {
 .portrait-photo img {
   width: 100%;
   height: 100%;
+  min-height: 0;
+  max-height: 100%;
   object-fit: contain;
   border-radius: calc(var(--radius-inner) - 6px);
 }
@@ -1259,6 +1261,8 @@ textarea.form-control {
 .arcade-machine-img {
   width: 100%;
   max-width: 245px;
+  height: auto;
+  align-self: center;
   filter: drop-shadow(0 16px 26px rgba(107, 83, 94, 0.2));
   transition: transform 0.25s ease;
 }
@@ -1380,6 +1384,22 @@ textarea.form-control {
   overflow: hidden;
   transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
   z-index: 4;
+}
+
+.pedestal-slot * {
+  pointer-events: none;
+}
+
+.pedestal-slot.is-drag-target {
+  transform: translate(-50%, -50%) scale(1.16);
+  border-style: solid;
+  border-color: var(--color-cta);
+  background: rgba(255, 240, 246, 0.92);
+  box-shadow: 0 0 24px rgba(201, 91, 123, 0.55), 0 0 18px rgba(181, 226, 250, 0.95);
+}
+
+.pedestal-board.is-drag-active {
+  box-shadow: 0 0 30px rgba(181, 226, 250, 0.85), inset 0 0 30px rgba(247, 178, 196, 0.45);
 }
 
 .pedestal-slot--vertical {
@@ -1523,10 +1543,47 @@ textarea.form-control {
   flex-direction: column;
   gap: 0.55rem;
   cursor: grab;
+  user-select: none;
+  touch-action: none;
   transform-style: preserve-3d;
   transform: perspective(750px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
   transition: transform 0.18s ease-out, box-shadow 0.25s ease, border-color 0.25s ease;
   box-shadow: 0 10px 22px rgba(247, 178, 196, 0.22);
+}
+
+.holo-card.is-dragging {
+  opacity: 0.45;
+  cursor: grabbing;
+}
+
+.floating-drag-ghost {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 112px;
+  z-index: 999;
+  pointer-events: none;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 2.5px solid #FFFFFF;
+  box-shadow: 0 22px 46px rgba(201, 91, 123, 0.42), 0 0 24px rgba(181, 226, 250, 0.85);
+  transform: translate(-50%, -50%) scale(1.06) rotate(-4deg);
+}
+
+.floating-drag-ghost img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.missing-assets-banner {
+  background: #FFE8EE;
+  border-bottom: 2px solid var(--color-cta);
+  color: var(--color-cta);
+  padding: 0.85rem 1.25rem;
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.92rem;
 }
 
 .holo-card:hover {
@@ -1541,6 +1598,7 @@ textarea.form-control {
 
 .holo-card-media {
   position: relative;
+  width: 100%;
   border-radius: 12px;
   overflow: hidden;
   background: #FFFFFF;

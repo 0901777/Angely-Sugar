@@ -78,6 +78,7 @@
                 <button id="btn-draw-one" class="btn btn-primary" type="button">🪙 投幣抽 1 張閃卡</button>
                 <button id="btn-draw-four" class="btn btn-sky" type="button">✨ 閃耀 4 連抽</button>
               </div>
+              <button id="btn-unlock-all" class="btn btn-secondary" type="button" style="width: 100%; padding: 0.65rem 1rem; font-size: 0.9rem;">🎁 一鍵解鎖全部實拍卡牌進卡包（120+ 張）</button>
 
               <div class="control-group" style="padding: 0.9rem 1rem;">
                 <p class="control-label" style="margin-bottom: 0.5rem; font-size: 0.9rem;">🎀 快速體驗：指定機台吐出整套 4 張卡</p>
@@ -90,6 +91,14 @@
                     <option value="iceblue-frill">冰藍荷葉邊（Ice Blue Frill）</option>
                     <option value="sweet-restaurant">甜心餐廳（Sweet Restaurant）</option>
                     <option value="angely-bear">天使小熊（Angely Bear）</option>
+                    <option value="valentine-style">情人節風格（Valentine Style）</option>
+                    <option value="twinkle-angel">閃耀天使（Twinkle Angel）</option>
+                    <option value="mermaid-pisces">人魚雙魚座（Mermaid Pisces）</option>
+                    <option value="pearl-shell">珍珠貝殼（Pearl Shell）</option>
+                    <option value="wicked-mirror">奇幻魔鏡（Wicked Mirror）</option>
+                    <option value="star-anis">STAR☆ANIS 團隊服</option>
+                    <option value="soleil-sunshine">Soleil 太陽星光</option>
+                    <option value="sweet-devil">搖滾小惡魔（Sweet Devil）</option>
                   </select>
                   <button id="btn-grant-preset" class="btn btn-secondary" type="button" style="padding: 0.6rem 1.15rem; font-size: 0.88rem;">從機台領取 4 張</button>
                 </div>
@@ -104,29 +113,29 @@
               <img class="pedestal-base-img" src="./images/fitting-pedestal.png" alt="偶像學園 4 格菱形卡片感應變身台">
 
               <!-- 最上方：星光學園學生證（可點擊翻面） -->
-              <button id="student-id-slot" class="pedestal-slot pedestal-slot--id" type="button" title="點擊翻轉查看星光學園學生證正背面" aria-label="星光學園學生證，點擊翻轉正背面">
+              <div id="student-id-slot" class="pedestal-slot pedestal-slot--id" role="button" tabindex="0" title="點擊翻轉查看星光學園學生證正背面" aria-label="星光學園學生證，點擊翻轉正背面">
                 <div class="id-flip-inner">
                   <img class="id-face" src="./images/student-id-front.jpg" alt="星光學園學生證正面">
                   <img class="id-face id-face--back" src="./images/student-id-back.jpg" alt="星光學園學生證背面">
                 </div>
-              </button>
+              </div>
 
-              <!-- 4 個變身感應卡槽 -->
-              <button class="pedestal-slot pedestal-slot--vertical pedestal-slot--top" type="button" data-slot="top" aria-label="上衣卡槽（點擊或拖曳放入）">
+              <!-- 4 個變身感應卡槽（使用 div role="button" 確保拖曳 Drop 100% 流暢） -->
+              <div class="pedestal-slot pedestal-slot--vertical pedestal-slot--top" role="button" tabindex="0" data-slot="top" aria-label="上衣卡槽（點擊或拖曳放入）">
                 <span class="pedestal-slot-hint">上衣<br>Tops</span>
-              </button>
+              </div>
 
-              <button class="pedestal-slot pedestal-slot--vertical pedestal-slot--bottom" type="button" data-slot="bottom" aria-label="下著裙子卡槽（點擊或拖曳放入）">
+              <div class="pedestal-slot pedestal-slot--vertical pedestal-slot--bottom" role="button" tabindex="0" data-slot="bottom" aria-label="下著裙子卡槽（點擊或拖曳放入）">
                 <span class="pedestal-slot-hint">裙子<br>Bottoms</span>
-              </button>
+              </div>
 
-              <button class="pedestal-slot pedestal-slot--vertical pedestal-slot--shoes" type="button" data-slot="shoes" aria-label="鞋子卡槽（點擊或拖曳放入）">
+              <div class="pedestal-slot pedestal-slot--vertical pedestal-slot--shoes" role="button" tabindex="0" data-slot="shoes" aria-label="鞋子卡槽（點擊或拖曳放入）">
                 <span class="pedestal-slot-hint">鞋子<br>Shoes</span>
-              </button>
+              </div>
 
-              <button class="pedestal-slot pedestal-slot--acc" type="button" data-slot="acc" aria-label="頭飾飾品卡槽（點擊或拖曳放入）">
+              <div class="pedestal-slot pedestal-slot--acc" role="button" tabindex="0" data-slot="acc" aria-label="頭飾飾品卡槽（點擊或拖曳放入）">
                 <span class="pedestal-slot-hint">飾品 Accessory</span>
-              </button>
+              </div>
             </div>
 
             <div id="coord-status-box" class="coord-status-box" aria-live="polite">
@@ -143,8 +152,8 @@
         <div id="card-deck-panel" class="card-deck-panel reveal">
           <div class="deck-header">
             <div>
-              <h3 style="margin: 0 0 0.25rem; font-size: 1.3rem; color: var(--color-cta);">✨ 我的 3D 閃耀偶活卡包（點擊放入或拖曳進卡槽）</h3>
-              <p id="deck-count-text" style="margin: 0; font-size: 0.9rem; color: var(--color-text-soft);">已收藏 4 / 28 張｜已解鎖 Special Appeal：0 / 7 套</p>
+              <h3 style="margin: 0 0 0.25rem; font-size: 1.3rem; color: var(--color-cta);">✨ 我的 3D 閃耀偶活卡包（可直接拖曳到上方感應台，或點擊放入）</h3>
+              <p id="deck-count-text" style="margin: 0; font-size: 0.9rem; color: var(--color-text-soft);">載入卡包中...</p>
             </div>
             <div class="wardrobe-filter-bar" style="margin-bottom: 0;" role="group" aria-label="依部位篩選卡包">
               <button class="filter-pill is-active" type="button" data-deck-filter="all">全部部位</button>

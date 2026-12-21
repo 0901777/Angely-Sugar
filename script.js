@@ -4,6 +4,7 @@
    ========================================================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
+  initImageMissingBanner();
   initMobileNav();
   initHeroFloatingEffects();
   initScrollReveal();
@@ -11,6 +12,28 @@ document.addEventListener("DOMContentLoaded", () => {
   initArcadeCoordSystem();
   initContactInteractions();
 });
+
+/* --------------------------------------------------------------------------
+   0. 偵測 ./images/ 資料夾是否遺漏並顯示友善提示
+   -------------------------------------------------------------------------- */
+function initImageMissingBanner() {
+  const logoImg = document.querySelector(".brand-logo-img");
+  if (!logoImg) return;
+
+  const showBanner = () => {
+    if (document.getElementById("missing-assets-banner")) return;
+    const banner = document.createElement("div");
+    banner.id = "missing-assets-banner";
+    banner.className = "missing-assets-banner";
+    banner.textContent = "找不到 ./images/ 圖片資料夾：請確認已將「images」整個資料夾連同 HTML / CSS / JS 一起複製進 GitHub 倉庫並推送，即可顯示所有立繪與卡牌照片！";
+    document.body.insertBefore(banner, document.body.firstChild);
+  };
+
+  logoImg.addEventListener("error", showBanner);
+  if (logoImg.complete && logoImg.naturalWidth === 0) {
+    showBanner();
+  }
+}
 
 /* --------------------------------------------------------------------------
    1. 手機版漢堡選單開合與鍵盤無障礙
@@ -112,7 +135,7 @@ function initScrollReveal() {
         }
       });
     },
-    { threshold: 0.1, rootMargin: "0px 0px -20px 0px" }
+    { threshold: 0.05, rootMargin: "0px 0px -10px 0px" }
   );
 
   elements.forEach((el) => observer.observe(el));
@@ -151,6 +174,7 @@ function initArcadeCoordSystem() {
   const droppedCardEl = document.getElementById("arcade-dropped-card");
   const btnDrawOne = document.getElementById("btn-draw-one");
   const btnDrawFour = document.getElementById("btn-draw-four");
+  const btnUnlockAll = document.getElementById("btn-unlock-all");
   const btnGrantPreset = document.getElementById("btn-grant-preset");
   const presetSelect = document.getElementById("preset-select");
   const btnClearSlots = document.getElementById("btn-clear-slots");
@@ -173,6 +197,7 @@ function initArcadeCoordSystem() {
 
   if (!deckGrid || !pedestalBoard || !statusText) return;
 
+  // 15 組完整 4 張可觸發 Special Appeal 之套裝
   const SETS = {
     "angely-gemini": {
       id: "angely-gemini",
@@ -243,6 +268,86 @@ function initArcadeCoordSystem() {
       craft: "毛絨針織與軟緞荷葉邊點綴吉祥物天使小熊，主打宛如居家睡衣般的極致蓬鬆柔軟觸感。",
       prefix: "bear",
       tagClass: "tag-mint"
+    },
+    "valentine-style": {
+      id: "valentine-style",
+      name: "情人節風格（Valentine Style）",
+      appealName: "Valentine Ribbon Sweet Appeal！",
+      dressImg: "./images/dress-aurora.jpg",
+      cabinetImg: null,
+      craft: "酒紅與奶油蕾絲披肩交織古典甜美氛圍，搭配長手套展現華麗優雅氣質。",
+      prefix: "valentine",
+      tagClass: "tag-pink"
+    },
+    "twinkle-angel": {
+      id: "twinkle-angel",
+      name: "閃耀天使（Twinkle Angel）",
+      appealName: "Twinkle Angel Wing Appeal！",
+      dressImg: "./images/dress-aurora.jpg",
+      cabinetImg: null,
+      craft: "肩部展開迷你白色天使羽翼與粉紫漸層輕紗，輕巧俐落的短版蓬裙設計。",
+      prefix: "twinkle",
+      tagClass: "tag-lavender"
+    },
+    "mermaid-pisces": {
+      id: "mermaid-pisces",
+      name: "人魚雙魚座（Mermaid Pisces）",
+      appealName: "Mermaid Pisces Ocean Appeal！",
+      dressImg: "./images/dress-gemini.jpg",
+      cabinetImg: null,
+      craft: "以貝殼珠光與人魚尾鰭波浪雪紡打造的星座頂級稀有禮服，閃耀夢幻海藍漸層。",
+      prefix: "pisces",
+      tagClass: "tag-sky"
+    },
+    "pearl-shell": {
+      id: "pearl-shell",
+      name: "珍珠貝殼（Pearl Shell）",
+      appealName: "Pearl Shell Sparkling Appeal！",
+      dressImg: "./images/dress-iceblue.jpg",
+      cabinetImg: null,
+      craft: "水藍馬甲拼接鵝黃摺裙並鑲嵌貝殼胸針，洋溢清爽優雅的海洋少女氣息。",
+      prefix: "pearl",
+      tagClass: "tag-sky"
+    },
+    "wicked-mirror": {
+      id: "wicked-mirror",
+      name: "奇幻魔鏡（Wicked Mirror）",
+      appealName: "Wicked Mirror Fairy Appeal！",
+      dressImg: "./images/dress-lilac.jpg",
+      cabinetImg: null,
+      craft: "皇家藍宮廷泡泡袖搭配魔鏡蝴蝶結印花裙，展現童話故事般的古典神秘感。",
+      prefix: "mirror",
+      tagClass: "tag-lavender"
+    },
+    "star-anis": {
+      id: "star-anis",
+      name: "STAR☆ANIS 團隊服",
+      appealName: "STAR☆ANIS Ensemble Appeal！",
+      dressImg: "./images/starlight-idols.jpg",
+      cabinetImg: null,
+      craft: "星光與金線刺繡領結結合純白百褶裙，為團隊大型巡演特製的榮耀舞台服。",
+      prefix: "staranis",
+      tagClass: "tag-mint"
+    },
+    "soleil-sunshine": {
+      id: "soleil-sunshine",
+      name: "Soleil 太陽星光",
+      appealName: "Soleil Rising Sun Appeal！",
+      dressImg: "./images/starlight-idols.jpg",
+      cabinetImg: null,
+      craft: "暖陽金橙與莓紅交錯的雙色裙擺，點綴星宮莓、葵、蘭三人組的燦爛友情。",
+      prefix: "soleil",
+      tagClass: "tag-pink"
+    },
+    "sweet-devil": {
+      id: "sweet-devil",
+      name: "搖滾小惡魔（客座系列）",
+      appealName: "Swing Rock Devil Appeal！",
+      dressImg: "./images/starlight-idols.jpg",
+      cabinetImg: null,
+      craft: "音城賽拉代表的酷甜格紋與小惡魔貓耳頭飾，作為雙子座舞台的絕佳友誼客座卡片！",
+      prefix: "devil",
+      tagClass: "tag-lavender"
     }
   };
 
@@ -268,8 +373,87 @@ function initArcadeCoordSystem() {
     });
   });
 
-  // 預先放入 4 張《極光之吻》起手卡，讓訪客進頁即可立刻體驗擺卡變身
-  const ownedIds = new Set(["aurora-top", "aurora-bottom", "aurora-shoes", "aurora-acc"]);
+  // 3 張卡典藏系列與日常風格卡組（共 24 組 × 3 = 72 張 + 14 張星光學園卡）
+  const EXTRA_TRIOS = [
+    { prefix: "aquaswan", name: "水藍天鵝（Aqua Swan）", tagClass: "tag-sky", slots: ["top", "bottom", "shoes"], img: "./images/dress-iceblue.jpg" },
+    { prefix: "lovelykiss", name: "戀愛親吻（Lovely Kiss Me）", tagClass: "tag-pink", slots: ["top", "bottom", "shoes"], img: "./images/dress-aurora.jpg" },
+    { prefix: "umbrella", name: "快樂雨傘（Happy Umbrella）", tagClass: "tag-sky", slots: ["top", "shoes", "acc"], img: "./images/starlight-casual.jpg" },
+    { prefix: "sweettwin", name: "雙子甜心（Sweet Twin）", tagClass: "tag-lavender", slots: ["top", "bottom", "shoes"], img: "./images/starlight-idols.jpg" },
+    { prefix: "cupcake", name: "甜心杯子蛋糕（Sweet Cupcake）", tagClass: "tag-mint", slots: ["top", "bottom", "shoes"], img: "./images/dress-sweetrest.jpg" },
+    { prefix: "halloween", name: "萬聖惡魔（Nightmare Halloween）", tagClass: "tag-pink", slots: ["top", "bottom", "shoes"], img: "./images/starlight-idols.jpg" },
+    { prefix: "babypink", name: "寶貝粉荷葉邊（Baby Pink Frill）", tagClass: "tag-pink", slots: ["top", "bottom", "shoes"], img: "./images/dress-aurora.jpg" },
+    { prefix: "ribbonhouse", name: "緞帶小屋（Ribbon House）", tagClass: "tag-mint", slots: ["top", "bottom", "shoes"], img: "./images/starlight-casual.jpg" },
+    { prefix: "leopard", name: "愛心豹紋（Heartful Leopard）", tagClass: "tag-pink", slots: ["top", "bottom", "shoes"], img: "./images/starlight-casual.jpg" },
+    { prefix: "marine", name: "夏日海洋條紋（Classical Border）", tagClass: "tag-sky", slots: ["top", "bottom", "shoes"], img: "./images/starlight-casual.jpg" },
+    { prefix: "skyrest", name: "晴空餐廳（Sky Restaurant）", tagClass: "tag-mint", slots: ["top", "bottom", "shoes"], img: "./images/dress-sweetrest.jpg" },
+    { prefix: "macaron", name: "七彩馬卡龍（Nanairo Macaron）", tagClass: "tag-lavender", slots: ["top", "shoes", "acc"], img: "./images/dress-sweetrest.jpg" },
+    { prefix: "angelystar", name: "天使星辰（Angely Star）", tagClass: "tag-lavender", slots: ["top", "bottom", "shoes"], img: "./images/dress-aurora.jpg" },
+    { prefix: "sunshine", name: "Team S 陽光（Sunshine）", tagClass: "tag-pink", slots: ["top", "shoes", "acc"], img: "./images/starlight-idols.jpg" },
+    { prefix: "pinkstage", name: "粉紅舞台（Pink Stage）", tagClass: "tag-pink", slots: ["top", "bottom", "shoes"], img: "./images/starlight-idols.jpg" },
+    { prefix: "pinktorte", name: "粉紅格紋（Pink Torte）", tagClass: "tag-pink", slots: ["top", "bottom", "shoes"], img: "./images/starlight-casual.jpg" },
+    { prefix: "highparade", name: "粉紅遊行（High Pink Parade）", tagClass: "tag-lavender", slots: ["top", "bottom", "shoes"], img: "./images/starlight-idols.jpg" },
+    { prefix: "starlight", name: "星光冬季制服與紅蝴蝶結", tagClass: "tag-sky", slots: ["top", "shoes", "acc"], img: "./images/starlight-uniforms.jpg" },
+    { prefix: "yellowpuff", name: "檸檬泡泡袖日常", tagClass: "tag-mint", slots: ["top", "bottom", "shoes"], img: "./images/starlight-casual.jpg" },
+    { prefix: "mintfrill", name: "薄荷糖霜荷葉邊", tagClass: "tag-mint", slots: ["top", "bottom", "shoes"], img: "./images/starlight-casual.jpg" },
+    { prefix: "skygingham", name: "天藍格紋襯衫", tagClass: "tag-sky", slots: ["top", "bottom", "shoes"], img: "./images/starlight-casual.jpg" },
+    { prefix: "pinkribbon", name: "暖陽粉緞帶露肩", tagClass: "tag-pink", slots: ["top", "bottom", "shoes"], img: "./images/starlight-casual.jpg" },
+    { prefix: "marinevest", name: "海風水手背心", tagClass: "tag-sky", slots: ["top", "bottom", "shoes"], img: "./images/starlight-casual.jpg" },
+    { prefix: "finepink", name: "Angely 粉白日常", tagClass: "tag-pink", slots: ["top", "bottom", "shoes"], img: "./images/starlight-casual.jpg" }
+  ];
+
+  const EXTRA_SET_LOOKUP = {};
+  EXTRA_TRIOS.forEach((trio) => {
+    EXTRA_SET_LOOKUP[trio.prefix] = trio;
+    trio.slots.forEach((slotKey) => {
+      const slotMeta = SLOTS_META.find((s) => s.key === slotKey);
+      ALL_CARDS.push({
+        id: `${trio.prefix}-${slotKey}`,
+        setId: trio.prefix,
+        setName: trio.name,
+        slot: slotKey,
+        slotLabel: slotMeta.label,
+        tagClass: trio.tagClass,
+        img: `./images/card-${trio.prefix}-${slotKey}.jpg`
+      });
+    });
+  });
+
+  // 星光學園制服與練習服單卡（14 張）
+  const ACADEMY_CARDS = [
+    { id: "acad-r1c1", setId: "academy", setName: "星光學園冬季制服（莓）", slot: "top", img: "./images/card-academy-r1c1.jpg" },
+    { id: "acad-r1c2", setId: "academy", setName: "星光學園白長靴（葵）", slot: "shoes", img: "./images/card-academy-r1c2.jpg" },
+    { id: "acad-r1c3", setId: "academy", setName: "星光學園夏季水手服（蘭）", slot: "top", img: "./images/card-academy-r1c3.jpg" },
+    { id: "acad-r1c4", setId: "academy", setName: "星光學園黑樂福鞋（乙女）", slot: "shoes", img: "./images/card-academy-r1c4.jpg" },
+    { id: "acad-r2c1", setId: "academy", setName: "星光學園夏季水手服（莓）", slot: "top", img: "./images/card-academy-r2c1.jpg" },
+    { id: "acad-r2c2", setId: "academy", setName: "星光學園黑樂福鞋（葵）", slot: "shoes", img: "./images/card-academy-r2c2.jpg" },
+    { id: "acad-r2c3", setId: "academy", setName: "星光學園冬季制服（閃耀莓）", slot: "top", img: "./images/card-academy-r2c3.jpg" },
+    { id: "acad-r2c4", setId: "academy", setName: "星光學園白長靴（莓）", slot: "shoes", img: "./images/card-academy-r2c4.jpg" },
+    { id: "acad-r2c5", setId: "academy", setName: "星光學園冬季制服（櫻）", slot: "top", img: "./images/card-academy-r2c5.jpg" },
+    { id: "acad-r3c1", setId: "academy", setName: "星光粉紅運動練習服（莓）", slot: "top", img: "./images/card-academy-r3c1.jpg" },
+    { id: "acad-r3c2", setId: "academy", setName: "星光天藍運動練習服（葵）", slot: "top", img: "./images/card-academy-r3c2.jpg" },
+    { id: "acad-r3c3", setId: "academy", setName: "星光堇紫運動練習服（蘭）", slot: "top", img: "./images/card-academy-r3c3.jpg" },
+    { id: "acad-r3c4", setId: "academy", setName: "星光橙橘運動練習服（乙女）", slot: "top", img: "./images/card-academy-r3c4.jpg" },
+    { id: "acad-r3c5", setId: "academy", setName: "星光訓練運動鞋（百合華）", slot: "shoes", img: "./images/card-academy-r3c5.jpg" }
+  ];
+
+  ACADEMY_CARDS.forEach((ac) => {
+    const slotMeta = SLOTS_META.find((s) => s.key === ac.slot);
+    ALL_CARDS.push({
+      id: ac.id,
+      setId: ac.setId,
+      setName: ac.setName,
+      slot: ac.slot,
+      slotLabel: slotMeta.label,
+      tagClass: "tag-sky",
+      img: ac.img
+    });
+  });
+
+  // 預先放入 8 張起手卡（極光之吻 4 張 + 天使雙子座 4 張），並支援一鍵解鎖全部 146 張卡
+  const ownedIds = new Set([
+    "aurora-top", "aurora-bottom", "aurora-shoes", "aurora-acc",
+    "gemini-top", "gemini-bottom", "gemini-shoes", "gemini-acc"
+  ]);
   const slottedCards = { top: null, bottom: null, shoes: null, acc: null };
   const unlockedSets = new Set();
   let currentDeckFilter = "all";
@@ -286,8 +470,13 @@ function initArcadeCoordSystem() {
 
   // 學生證正背面 3D 翻面
   if (studentIdSlot) {
-    studentIdSlot.addEventListener("click", () => {
-      studentIdSlot.classList.toggle("is-flipped");
+    const toggleStudentId = () => studentIdSlot.classList.toggle("is-flipped");
+    studentIdSlot.addEventListener("click", toggleStudentId);
+    studentIdSlot.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        toggleStudentId();
+      }
     });
   }
 
@@ -330,7 +519,7 @@ function initArcadeCoordSystem() {
         if (idx === setCards.length - 1) {
           isDispensing = false;
         }
-      }, idx * 360);
+      }, idx * 340);
     });
   }
 
@@ -377,18 +566,24 @@ function initArcadeCoordSystem() {
     if (btnTriggerAppeal) btnTriggerAppeal.hidden = true;
 
     if (count < 4) {
-      statusText.innerHTML = `目前已嵌入 <strong>${count} / 4</strong> 張卡片，點擊或拖曳下方閃卡放進菱形卡槽吧！`;
+      statusText.innerHTML = `目前已嵌入 <strong>${count} / 4</strong> 張卡片，可直接拖曳下方卡牌到這個菱形感應台！`;
       return;
     }
 
     const firstSetId = placed[0].setId;
-    const isFullMatch = placed.every((c) => c.setId === firstSetId);
+    const isFullFourMatch = SETS[firstSetId] && placed.every((c) => c.setId === firstSetId);
 
-    if (isFullMatch) {
+    // 若 top/bottom/shoes 湊齊同一組 3 張套裝 + 任意飾品，也能觸發 3+1 星光變身！
+    const trioCandidate = slottedCards.top && slottedCards.bottom && slottedCards.shoes &&
+      slottedCards.top.setId === slottedCards.bottom.setId &&
+      slottedCards.top.setId === slottedCards.shoes.setId &&
+      EXTRA_SET_LOOKUP[slottedCards.top.setId];
+
+    if (isFullFourMatch) {
       const matchedSet = SETS[firstSetId];
       pedestalBoard.classList.add("is-complete");
       unlockedSets.add(firstSetId);
-      statusText.innerHTML = `✨ 湊齊完整套裝：<strong>${matchedSet.name}</strong>！已觸發 Special Appeal！`;
+      statusText.innerHTML = `✨ 湊齊完整 4 張套裝：<strong>${matchedSet.name}</strong>！已觸發 Special Appeal！`;
       if (btnTriggerAppeal) {
         btnTriggerAppeal.hidden = false;
         btnTriggerAppeal.onclick = () => openAppealModal(matchedSet);
@@ -397,8 +592,26 @@ function initArcadeCoordSystem() {
       if (autoLaunchAppeal) {
         setTimeout(() => openAppealModal(matchedSet), 320);
       }
+    } else if (trioCandidate) {
+      const trioSet = {
+        id: trioCandidate.prefix,
+        name: trioCandidate.name,
+        appealName: `${trioCandidate.name.split("（")[0]} × 星光飾品變身！`,
+        dressImg: trioCandidate.img,
+        cabinetImg: null,
+        craft: `以「${trioCandidate.name}」上衣・裙子・鞋子 3 件組搭配 ${slottedCards.acc.setName.split("（")[0]} 飾品，完美展現自由創意混搭魅力！`
+      };
+      pedestalBoard.classList.add("is-complete");
+      statusText.innerHTML = `✨ 完成 3+1 星光套裝搭配：<strong>${trioCandidate.name}</strong>！`;
+      if (btnTriggerAppeal) {
+        btnTriggerAppeal.hidden = false;
+        btnTriggerAppeal.onclick = () => openAppealModal(trioSet);
+      }
+      if (autoLaunchAppeal) {
+        setTimeout(() => openAppealModal(trioSet), 320);
+      }
     } else {
-      statusText.innerHTML = `🎀 完成 <strong>4 / 4 自由混搭造型</strong>！若將 4 格換成「同一系列」即可發動 Special Appeal 舞台變身。`;
+      statusText.innerHTML = `🎀 完成 <strong>4 / 4 自由混搭造型</strong>！若將 4 格換成同一系列即可發動 Special Appeal 變身。`;
     }
   }
 
@@ -407,7 +620,6 @@ function initArcadeCoordSystem() {
     currentAppealSet = setInfo;
     showingCabinet = false;
 
-    // 重置幕簾動畫
     const curtains = appealModal.querySelectorAll(".appeal-curtain");
     curtains.forEach((curtain) => {
       curtain.style.animation = "none";
@@ -470,8 +682,75 @@ function initArcadeCoordSystem() {
 
   function updateDeckHeaderCount() {
     if (!deckCountText) return;
-    deckCountText.textContent = `已收藏 ${ownedIds.size} / ${ALL_CARDS.length} 張｜已解鎖 Special Appeal：${unlockedSets.size} / ${Object.keys(SETS).length} 套`;
+    deckCountText.textContent = `已收藏 ${ownedIds.size} / ${ALL_CARDS.length} 張實拍偶活卡｜已解鎖 Special Appeal：${unlockedSets.size} / ${Object.keys(SETS).length} 套`;
   }
+
+  // 共用 Pointer Drag 狀態（支援滑鼠、觸控板、手機觸控，直接拖上菱形底座即自動吸附）
+  let activeDrag = null;
+
+  function clearDragVisuals() {
+    pedestalBoard.classList.remove("is-drag-active");
+    Object.values(slotButtons).forEach((s) => s && s.classList.remove("is-drag-target"));
+    if (activeDrag && activeDrag.ghost) {
+      activeDrag.ghost.remove();
+    }
+    if (activeDrag && activeDrag.cardEl) {
+      activeDrag.cardEl.classList.remove("is-dragging");
+    }
+    activeDrag = null;
+  }
+
+  function isPointNearPedestal(clientX, clientY) {
+    const rect = pedestalBoard.getBoundingClientRect();
+    const pad = 28;
+    return (
+      clientX >= rect.left - pad &&
+      clientX <= rect.right + pad &&
+      clientY >= rect.top - pad &&
+      clientY <= rect.bottom + pad
+    );
+  }
+
+  document.addEventListener("pointermove", (e) => {
+    if (!activeDrag) return;
+    const dist = Math.hypot(e.clientX - activeDrag.startX, e.clientY - activeDrag.startY);
+
+    if (!activeDrag.started && dist > 8) {
+      activeDrag.started = true;
+      activeDrag.cardEl.classList.add("is-dragging");
+      pedestalBoard.classList.add("is-drag-active");
+
+      const ghost = document.createElement("div");
+      ghost.className = "floating-drag-ghost";
+      ghost.innerHTML = `<img src="${activeDrag.card.img}" alt="">`;
+      document.body.appendChild(ghost);
+      activeDrag.ghost = ghost;
+    }
+
+    if (activeDrag.started && activeDrag.ghost) {
+      activeDrag.ghost.style.left = `${e.clientX}px`;
+      activeDrag.ghost.style.top = `${e.clientY}px`;
+      const overPedestal = isPointNearPedestal(e.clientX, e.clientY);
+      const targetSlot = slotButtons[activeDrag.card.slot];
+      if (targetSlot) {
+        targetSlot.classList.toggle("is-drag-target", overPedestal);
+      }
+    }
+  });
+
+  document.addEventListener("pointerup", (e) => {
+    if (!activeDrag) return;
+    const draggedCard = activeDrag.card;
+    const wasDragging = activeDrag.started;
+    const droppedOnPedestal = wasDragging && isPointNearPedestal(e.clientX, e.clientY);
+    clearDragVisuals();
+
+    if (droppedOnPedestal) {
+      placeCardInSlot(draggedCard.id);
+    }
+  });
+
+  document.addEventListener("pointercancel", clearDragVisuals);
 
   function renderDeck() {
     updateDeckHeaderCount();
@@ -485,16 +764,15 @@ function initArcadeCoordSystem() {
       const isSlotted = slottedCards[card.slot] && slottedCards[card.slot].id === card.id;
       const el = document.createElement("article");
       el.className = `holo-card${isSlotted ? " is-slotted" : ""}`;
-      el.setAttribute("draggable", "true");
       el.setAttribute("data-card-id", card.id);
       el.innerHTML = `
         <div class="holo-card-media${card.slot === "acc" ? " holo-card-media--acc" : ""}">
-          <img src="${card.img}" alt="${card.setName} ${card.slotLabel} 偶活卡" loading="lazy">
+          <img src="${card.img}" alt="${card.setName} ${card.slotLabel} 偶活卡" draggable="false">
           <span class="holo-sheen" aria-hidden="true"></span>
         </div>
         <div class="holo-card-meta">
           <span class="tag-badge ${card.tagClass}">${card.slotLabel}</span>
-          <span>${isSlotted ? "✓ 已在卡槽" : "3D 閃卡"}</span>
+          <span>${isSlotted ? "✓ 已在卡槽" : "可拖曳 / 點擊"}</span>
         </div>
         <h4 class="holo-card-title">${card.setName.split("（")[0]}</h4>
         <button class="btn ${isSlotted ? "btn-secondary" : "btn-primary"} btn-slot-action" type="button">
@@ -504,6 +782,7 @@ function initArcadeCoordSystem() {
 
       // CSS 3D 鼠標傾斜追蹤 + 全像反光
       el.addEventListener("pointermove", (e) => {
+        if (activeDrag && activeDrag.started) return;
         const rect = el.getBoundingClientRect();
         const px = (e.clientX - rect.left) / rect.width;
         const py = (e.clientY - rect.top) / rect.height;
@@ -520,15 +799,20 @@ function initArcadeCoordSystem() {
         el.style.setProperty("--ry", "0deg");
       });
 
-      // HTML5 原生拖曳放入菱形卡槽
-      el.addEventListener("dragstart", (e) => {
-        if (e.dataTransfer) {
-          e.dataTransfer.setData("text/plain", card.id);
-          e.dataTransfer.effectAllowed = "copy";
-        }
+      // Pointer Drag 拖曳啟動（避開下方按鈕）
+      el.addEventListener("pointerdown", (e) => {
+        if (e.button !== 0 && e.pointerType === "mouse") return;
+        if (e.target.closest(".btn-slot-action")) return;
+        activeDrag = {
+          card,
+          cardEl: el,
+          startX: e.clientX,
+          startY: e.clientY,
+          started: false,
+          ghost: null
+        };
       });
 
-      // 一鍵點擊放入／卸下
       const actionBtn = el.querySelector(".btn-slot-action");
       if (actionBtn) {
         actionBtn.addEventListener("click", () => {
@@ -544,29 +828,14 @@ function initArcadeCoordSystem() {
     });
   }
 
-  // 菱形卡槽點擊卸下 & 拖曳放置事件
-  Object.entries(slotButtons).forEach(([slotKey, btn]) => {
-    if (!btn) return;
-    btn.addEventListener("click", () => removeSlot(slotKey));
-
-    btn.addEventListener("dragover", (e) => {
-      e.preventDefault();
-      btn.classList.add("is-drag-over");
-    });
-
-    btn.addEventListener("dragleave", () => {
-      btn.classList.remove("is-drag-over");
-    });
-
-    btn.addEventListener("drop", (e) => {
-      e.preventDefault();
-      btn.classList.remove("is-drag-over");
-      const cardId = e.dataTransfer ? e.dataTransfer.getData("text/plain") : "";
-      const card = findCardById(cardId);
-      if (card && card.slot === slotKey) {
-        placeCardInSlot(card.id);
-      } else if (card) {
-        statusText.innerHTML = `💡 <strong>${card.slotLabel}</strong> 卡片請放進對應的「${card.slotLabel}」菱形卡槽，或直接點卡片上的「放上菱形卡槽」自動對位喔！`;
+  // 菱形卡槽點擊或鍵盤卸下
+  Object.entries(slotButtons).forEach(([slotKey, slotEl]) => {
+    if (!slotEl) return;
+    slotEl.addEventListener("click", () => removeSlot(slotKey));
+    slotEl.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        removeSlot(slotKey);
       }
     });
   });
@@ -585,8 +854,17 @@ function initArcadeCoordSystem() {
         setTimeout(() => {
           drawRandomCard();
           if (i === 3) isDispensing = false;
-        }, i * 360);
+        }, i * 340);
       }
+    });
+  }
+
+  if (btnUnlockAll) {
+    btnUnlockAll.addEventListener("click", () => {
+      ALL_CARDS.forEach((c) => ownedIds.add(c.id));
+      renderDeck();
+      btnUnlockAll.textContent = `✓ 已解鎖全部 ${ALL_CARDS.length} 張偶活卡！`;
+      btnUnlockAll.disabled = true;
     });
   }
 
@@ -628,7 +906,6 @@ function initArcadeCoordSystem() {
     });
   });
 
-  // 支援從首頁帶 ?preset=xxx 直接發放體驗套裝
   const urlParams = new URLSearchParams(window.location.search);
   const presetParam = urlParams.get("preset");
   if (presetParam && SETS[presetParam]) {
