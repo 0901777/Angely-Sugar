@@ -8,7 +8,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initHeroFloatingEffects();
   initScrollReveal();
   initWardrobeFilter();
-  initFittingMirror();
+  initArcadeCoordSystem();
   initContactInteractions();
 });
 
@@ -112,14 +112,14 @@ function initScrollReveal() {
         }
       });
     },
-    { threshold: 0.12, rootMargin: "0px 0px -24px 0px" }
+    { threshold: 0.1, rootMargin: "0px 0px -20px 0px" }
   );
 
   elements.forEach((el) => observer.observe(el));
 }
 
 /* --------------------------------------------------------------------------
-   4. services.html：線上衣櫃分類篩選
+   4. services.html：7 大系列圖鑑分類篩選
    -------------------------------------------------------------------------- */
 function initWardrobeFilter() {
   const filterBtns = document.querySelectorAll(".filter-pill[data-filter]");
@@ -142,257 +142,503 @@ function initWardrobeFilter() {
 }
 
 /* --------------------------------------------------------------------------
-   5. services.html：純原生 JS 互動試衣鏡
+   5. services.html：街機掉卡 × CSS 3D 閃卡 × 4 格菱形底座變身系統
    -------------------------------------------------------------------------- */
-function initFittingMirror() {
-  const stage = document.getElementById("mirror-svg-stage");
-  const captionEl = document.getElementById("mirror-caption");
-  const fabricEl = document.getElementById("advice-fabric");
-  const stitchEl = document.getElementById("advice-stitch");
-  const fitEl = document.getElementById("advice-fit");
-  const optionBtns = document.querySelectorAll(".mirror-option-btn[data-control]");
-  const loadDressBtns = document.querySelectorAll("[data-load-dress]");
-  const mirrorSection = document.getElementById("fitting-mirror");
+function initArcadeCoordSystem() {
+  const deckGrid = document.getElementById("card-deck-grid");
+  const pedestalBoard = document.getElementById("pedestal-board");
+  const arcadeStageBox = document.getElementById("arcade-stage-box");
+  const droppedCardEl = document.getElementById("arcade-dropped-card");
+  const btnDrawOne = document.getElementById("btn-draw-one");
+  const btnDrawFour = document.getElementById("btn-draw-four");
+  const btnGrantPreset = document.getElementById("btn-grant-preset");
+  const presetSelect = document.getElementById("preset-select");
+  const btnClearSlots = document.getElementById("btn-clear-slots");
+  const btnTriggerAppeal = document.getElementById("btn-trigger-appeal");
+  const statusText = document.getElementById("coord-status-text");
+  const deckCountText = document.getElementById("deck-count-text");
+  const studentIdSlot = document.getElementById("student-id-slot");
+  const deckFilterBtns = document.querySelectorAll("[data-deck-filter]");
+  const presetJumpBtns = document.querySelectorAll("[data-preset-jump]");
 
-  if (!stage || !captionEl || !fabricEl || !stitchEl || !fitEl) return;
+  const appealModal = document.getElementById("appeal-modal");
+  const appealTitle = document.getElementById("appeal-title");
+  const appealSubtitle = document.getElementById("appeal-subtitle");
+  const appealCraftNote = document.getElementById("appeal-craft-note");
+  const appealDressImg = document.getElementById("appeal-dress-img");
+  const appealBadge = document.getElementById("appeal-badge");
+  const appealUnlockList = document.getElementById("appeal-unlock-list");
+  const appealCloseBtn = document.getElementById("appeal-close-btn");
+  const btnToggleCabinet = document.getElementById("btn-toggle-cabinet");
 
-  const DRESS_DATA = {
+  if (!deckGrid || !pedestalBoard || !statusText) return;
+
+  const SETS = {
     "angely-gemini": {
-      name: "Angely Gemini（天使雙子座套裝）",
-      bg: "#FFF7FA",
-      halo: "#FFE6F0",
-      bodice: "#F7B2C4",
-      skirt: "#F7B2C4",
-      trim: "#B5E2FA",
-      ribbon: "#C95B7B",
-      fabric: "雙色光澤軟緞搭配霧面雪紡外層，親膚透氣且具有高雅微光澤。",
-      stitch: "正面採對稱雙子斜角荷葉邊縫線，由腰線向外呈放射狀展開並鑲嵌奶油碎花蕾絲。"
+      id: "angely-gemini",
+      name: "Angely Gemini（天使雙子座）",
+      appealName: "Angely Gemini Special Appeal！",
+      dressImg: "./images/dress-gemini.jpg",
+      cabinetImg: "./images/cabinet-gemini.jpg",
+      craft: "採用雙色光澤軟緞與對稱斜角荷葉邊縫線，歷經 3 次立體打樣與 120 小時手工縫製雙子羽翼。",
+      prefix: "gemini",
+      tagClass: "tag-lavender"
     },
     "aurora-kiss": {
+      id: "aurora-kiss",
       name: "極光之吻（Aurora Kiss）",
-      bg: "#F6FAFF",
-      halo: "#E4F5FE",
-      bodice: "#FFF9FB",
-      skirt: "#FFE3EC",
-      trim: "#B5E2FA",
-      ribbon: "#B5E2FA",
-      fabric: "多層極細輕紗與純白雪紡交疊，觸感柔滑蓬鬆，內襯柔軟不刺膚。",
-      stitch: "裙擺採 3 層波浪式荷葉邊順向車縫，走動時呈現極光般的輕盈水波弧度。"
+      appealName: "Aurora Kiss Angelic Appeal！",
+      dressImg: "./images/dress-aurora.jpg",
+      cabinetImg: "./images/cabinet-aurora.jpg",
+      craft: "純白天使羽翼搭配三層極細輕紗與奶油碎花蕾絲，走動時呈現極光水波般的輕盈荷葉邊弧度。",
+      prefix: "aurora",
+      tagClass: "tag-mint"
     },
     "star-festival": {
+      id: "star-festival",
       name: "星光祭典（Star Festival）",
-      bg: "#FFF9F4",
-      halo: "#FDE9F1",
-      bodice: "#B5E2FA",
-      skirt: "#FFF2F6",
-      trim: "#F7B2C4",
-      ribbon: "#C95B7B",
-      fabric: "輕量雪紡搭配星光金粉波點網紗與緞面滾邊，適合長時間舞台活動。",
-      stitch: "垂直抓褶縫線結合環狀緞帶壓線，從高腰線俐落延伸並拉長下半身比例。"
+      appealName: "Star Festival Miracle Appeal！",
+      dressImg: "./images/dress-festival.jpg",
+      cabinetImg: "./images/cabinet-festival.jpg",
+      craft: "將彩虹星光雪紡與垂直抓褶縫線層疊縫製，打造星光祭典舞台上最璀璨的羽翼輪廓。",
+      prefix: "festival",
+      tagClass: "tag-lavender"
     },
     "lilac-fairy": {
+      id: "lilac-fairy",
       name: "紫丁香精靈（Lilac Fairy）",
-      bg: "#FAF6FF",
-      halo: "#EFE4FB",
-      bodice: "#DFCCF2",
-      skirt: "#E9D8FA",
-      trim: "#FFFFFF",
-      ribbon: "#C95B7B",
-      fabric: "低飽和淡紫雪紡與珍珠軟緞交織，宛如居家睡衣般柔軟垂順無束縛。",
-      stitch: "花瓣圓弧形荷葉邊縫線沿裙緣層層錯落疊縫，柔化肩線並修飾腰臀輪廓。"
+      appealName: "Lilac Fairy Dream Appeal！",
+      dressImg: "./images/dress-lilac.jpg",
+      cabinetImg: null,
+      craft: "低飽和淡紫雪紡與花瓣形荷葉邊沿裙緣錯落疊縫，散發溫柔治癒的精靈公主氣息。",
+      prefix: "lilac",
+      tagClass: "tag-lavender"
     },
-    "sugar-ribbon": {
-      name: "Sugar Ribbon（糖果緞帶套裝）",
-      bg: "#FFF8FB",
-      halo: "#E6F8F1",
-      bodice: "#FFF9FB",
-      skirt: "#F7B2C4",
-      trim: "#C7EFE0",
-      ribbon: "#C7EFE0",
-      fabric: "蓬鬆毛絨針織拼接柔滑軟緞與薄荷綠蝴蝶結，主打極致治癒的居家感舒適度。",
-      stitch: "細密雙針包邊縫線固定輕巧荷葉邊，兼顧日常耐穿與可愛甜美蓬度。"
+    "iceblue-frill": {
+      id: "iceblue-frill",
+      name: "冰藍荷葉邊（Ice Blue Frill）",
+      appealName: "Ice Blue Ribbon Appeal！",
+      dressImg: "./images/dress-iceblue.jpg",
+      cabinetImg: null,
+      craft: "馬卡龍天藍軟緞搭配雙層白色蕾絲滾邊與粉紅蝴蝶結，展現清爽甜美的午茶穿搭比例。",
+      prefix: "iceblue",
+      tagClass: "tag-sky"
+    },
+    "sweet-restaurant": {
+      id: "sweet-restaurant",
+      name: "甜心餐廳（Sweet Restaurant）",
+      appealName: "Sweet Ribbon Parfait Appeal！",
+      dressImg: "./images/dress-sweetrest.jpg",
+      cabinetImg: null,
+      craft: "莓果粉軟緞與粉白條紋立體蝴蝶結結合立體打樣束腰，猶如糖霜甜點般細膩可愛。",
+      prefix: "sweetrest",
+      tagClass: "tag-pink"
+    },
+    "angely-bear": {
+      id: "angely-bear",
+      name: "天使小熊（Angely Bear）",
+      appealName: "Angely Bear Healing Appeal！",
+      dressImg: "./images/team-bear-ichigo.jpg",
+      cabinetImg: null,
+      craft: "毛絨針織與軟緞荷葉邊點綴吉祥物天使小熊，主打宛如居家睡衣般的極致蓬鬆柔軟觸感。",
+      prefix: "bear",
+      tagClass: "tag-mint"
     }
   };
 
-  const HEIGHT_DATA = {
-    "155": {
-      label: "155cm 纖細",
-      waistY: 178,
-      hemY: 306,
-      advice: "155cm 纖細身形：高腰版型可將裙擺落在膝上約 3～5 公分，建議搭配「經典甜美蓬」或「自然垂墜」最顯修長輕巧。"
-    },
-    "162": {
-      label: "162cm 標準",
-      waistY: 174,
-      hemY: 314,
-      advice: "162cm 標準身形：恰好落在膝蓋上緣的黃金 Sweet Lolita 比例，三種裙撐皆能完美撐起立體荷葉邊走向。"
-    },
-    "168": {
-      label: "168cm 高挑",
-      waistY: 170,
-      hemY: 324,
-      advice: "168cm 高挑身形：可放心選擇「舞台華麗蓬（多層硬紗）」撐開橫向蓬度，讓高腰比例與背後羽翼更顯大氣華麗。"
-    }
+  const SLOTS_META = [
+    { key: "top", label: "上衣", eng: "Tops" },
+    { key: "bottom", label: "裙子", eng: "Bottoms" },
+    { key: "shoes", label: "鞋子", eng: "Shoes" },
+    { key: "acc", label: "飾品", eng: "Accessory" }
+  ];
+
+  const ALL_CARDS = [];
+  Object.values(SETS).forEach((setInfo) => {
+    SLOTS_META.forEach((slotMeta) => {
+      ALL_CARDS.push({
+        id: `${setInfo.prefix}-${slotMeta.key}`,
+        setId: setInfo.id,
+        setName: setInfo.name,
+        slot: slotMeta.key,
+        slotLabel: slotMeta.label,
+        tagClass: setInfo.tagClass,
+        img: `./images/card-${setInfo.prefix}-${slotMeta.key}.jpg`
+      });
+    });
+  });
+
+  // 預先放入 4 張《極光之吻》起手卡，讓訪客進頁即可立刻體驗擺卡變身
+  const ownedIds = new Set(["aurora-top", "aurora-bottom", "aurora-shoes", "aurora-acc"]);
+  const slottedCards = { top: null, bottom: null, shoes: null, acc: null };
+  const unlockedSets = new Set();
+  let currentDeckFilter = "all";
+  let isDispensing = false;
+  let currentAppealSet = null;
+  let showingCabinet = false;
+
+  const slotButtons = {
+    top: pedestalBoard.querySelector('[data-slot="top"]'),
+    bottom: pedestalBoard.querySelector('[data-slot="bottom"]'),
+    shoes: pedestalBoard.querySelector('[data-slot="shoes"]'),
+    acc: pedestalBoard.querySelector('[data-slot="acc"]')
   };
 
-  const PUFF_DATA = {
-    natural: {
-      label: "自然垂墜（無裙撐）",
-      flareOffset: 24,
-      petticoatNote: "無硬紗裙撐，呈現如睡衣軟緞般的柔和垂墜感，適合咖啡廳約會與日常散步。"
-    },
-    classic: {
-      label: "經典甜美蓬（1 層紗）",
-      flareOffset: 54,
-      petticoatNote: "1 層輕柔軟紗撐出可愛鐘形輪廓，不會過於誇張，兼顧行動便利與顯瘦腰線。"
-    },
-    stage: {
-      label: "舞台華麗蓬（多層硬紗）",
-      flareOffset: 84,
-      petticoatNote: "多層澎湃硬紗呈現 180° 飽滿扇形，完美撐開多層蕾絲與縫線波浪，適合舞台演出與外拍。"
-    }
-  };
-
-  const VIEW_LABELS = {
-    front: "正面全身 3:4",
-    lace: "荷葉邊縫線與蕾絲微距",
-    wings: "背面天使羽翼設計"
-  };
-
-  const state = {
-    dress: "angely-gemini",
-    height: "162",
-    puff: "classic",
-    view: "front"
-  };
-
-  function buildMirrorSvg() {
-    const d = DRESS_DATA[state.dress];
-    const h = HEIGHT_DATA[state.height];
-    const p = PUFF_DATA[state.puff];
-
-    if (state.view === "lace") {
-      return `
-        <svg viewBox="0 0 300 400" role="img" aria-label="${d.name} 荷葉邊縫線與蕾絲微距細節圖">
-          <rect width="300" height="400" fill="${d.bg}"/>
-          <rect x="18" y="18" width="264" height="364" rx="20" fill="#FFFFFF" stroke="${d.bodice}" stroke-width="2" stroke-dasharray="6 4"/>
-          <text x="150" y="54" text-anchor="middle" fill="#C95B7B" font-size="14" font-weight="700">LACE &amp; STITCH MACRO (120H)</text>
-          <!-- 第一層軟緞布料與縫線走向箭頭 -->
-          <path d="M36 96H264V168Q226 190 188 168Q150 190 112 168Q74 190 36 168Z" fill="${d.skirt}" opacity="0.88" stroke="#C95B7B" stroke-width="2"/>
-          <path d="M44 146Q82 164 112 146Q150 164 188 146Q226 164 256 146" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="5 4"/>
-          <!-- 第二層奶油碎花透膚蕾絲 -->
-          <path d="M36 195H264V268Q234 294 204 268Q177 294 150 268Q123 294 96 268Q66 294 36 268Z" fill="${d.trim}" opacity="0.65" stroke="#C95B7B" stroke-width="1.8"/>
-          <circle cx="82" cy="236" r="10" fill="#FFF9FB" stroke="#C95B7B" stroke-width="1.4"/>
-          <circle cx="150" cy="236" r="10" fill="#FFF9FB" stroke="#C95B7B" stroke-width="1.4"/>
-          <circle cx="218" cy="236" r="10" fill="#FFF9FB" stroke="#C95B7B" stroke-width="1.4"/>
-          <!-- 第三層荷葉邊與珍珠點綴 -->
-          <path d="M44 306Q79 334 114 306Q150 334 186 306Q221 334 256 306" fill="none" stroke="${d.bodice}" stroke-width="10" stroke-linecap="round"/>
-          <path d="M44 306Q79 334 114 306Q150 334 186 306Q221 334 256 306" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="3 6"/>
-          <text x="150" y="362" text-anchor="middle" fill="#6B535E" font-size="12" font-weight="700">3 次立體打樣・荷葉邊雙針波浪車縫</text>
-        </svg>
-      `;
-    }
-
-    if (state.view === "wings") {
-      const leftHemX = 122 - p.flareOffset;
-      const rightHemX = 178 + p.flareOffset;
-      return `
-        <svg viewBox="0 0 300 400" role="img" aria-label="${d.name} 背面天使羽翼設計與 ${p.label} 示意圖">
-          <rect width="300" height="400" fill="${d.bg}"/>
-          <circle cx="150" cy="185" r="118" fill="${d.halo}" opacity="0.75"/>
-          <text x="150" y="48" text-anchor="middle" fill="#C95B7B" font-size="13" font-weight="700">BACK VIEW・ANGEL WINGS</text>
-          <!-- 背面裙擺（依裙撐蓬度變化） -->
-          <path d="M130 ${h.waistY}C${leftHemX + 18} ${h.waistY + 46} ${leftHemX} ${h.hemY - 20} ${leftHemX} ${h.hemY}Q150 ${h.hemY + 22} ${rightHemX} ${h.hemY}C${rightHemX} ${h.hemY - 20} ${rightHemX - 18} ${h.waistY + 46} 170 ${h.waistY}Z" fill="${d.skirt}" stroke="#C95B7B" stroke-width="2"/>
-          <path d="M126 112H174L168 ${h.waistY}H132Z" fill="${d.bodice}" stroke="#C95B7B" stroke-width="2"/>
-          <!-- 背面雙層天使羽翼 -->
-          <path d="M148 134C96 82 32 98 38 156C44 198 92 214 148 196Z" fill="#FFFFFF" stroke="${d.trim}" stroke-width="2.8"/>
-          <path d="M152 134C204 82 268 98 262 156C256 198 208 214 152 196Z" fill="#FFFFFF" stroke="${d.trim}" stroke-width="2.8"/>
-          <path d="M148 156C112 126 68 138 74 176C80 202 114 206 148 192Z" fill="#FFF9FB" stroke="#F7B2C4" stroke-width="1.8"/>
-          <path d="M152 156C188 126 232 138 226 176C220 202 186 206 152 192Z" fill="#FFF9FB" stroke="#F7B2C4" stroke-width="1.8"/>
-          <!-- 背面超大緞面蝴蝶結與飄帶 -->
-          <path d="M150 ${h.waistY}C124 ${h.waistY - 26} 86 ${h.waistY - 14} 98 ${h.waistY + 14}C106 ${h.waistY + 30} 134 ${h.waistY + 18} 150 ${h.waistY + 6}C166 ${h.waistY + 18} 194 ${h.waistY + 30} 202 ${h.waistY + 14}C214 ${h.waistY - 14} 176 ${h.waistY - 26} 150 ${h.waistY}Z" fill="${d.ribbon}" stroke="#C95B7B" stroke-width="1.8"/>
-          <path d="M142 ${h.waistY + 8}L124 ${h.waistY + 68}M158 ${h.waistY + 8}L176 ${h.waistY + 68}" stroke="${d.ribbon}" stroke-width="5" stroke-linecap="round"/>
-          <circle cx="150" cy="${h.waistY + 2}" r="7" fill="#FFF9FB" stroke="#C95B7B" stroke-width="1.5"/>
-          <text x="150" y="372" text-anchor="middle" fill="#6B535E" font-size="12" font-weight="700">${h.label} × ${p.label}</text>
-        </svg>
-      `;
-    }
-
-    // 預設 front：正面全身 3:4
-    const leftHemX = 122 - p.flareOffset;
-    const rightHemX = 178 + p.flareOffset;
-    const petticoatDash = state.puff === "natural" ? "" : `<path d="M${leftHemX + 8} ${h.hemY + 4}Q150 ${h.hemY + 24} ${rightHemX - 8} ${h.hemY + 4}" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-dasharray="4 5"/>`;
-
-    return `
-      <svg viewBox="0 0 300 400" role="img" aria-label="${d.name} 正面全身 3:4 與 ${p.label} 試穿預覽">
-        <rect width="300" height="400" fill="${d.bg}"/>
-        <circle cx="150" cy="182" r="115" fill="${d.halo}" opacity="0.78"/>
-        <rect x="16" y="16" width="268" height="368" rx="22" fill="none" stroke="${d.bodice}" stroke-width="1.8" stroke-dasharray="6 5"/>
-        <!-- 背後羽翼 -->
-        <path d="M148 134C106 90 54 106 58 156C62 190 106 198 148 188Z" fill="#FFFFFF" stroke="${d.trim}" stroke-width="2.4"/>
-        <path d="M152 134C194 90 246 106 242 156C238 190 194 198 152 188Z" fill="#FFFFFF" stroke="${d.trim}" stroke-width="2.4"/>
-        <!-- 上身緊身胸衣 -->
-        <path d="M126 112C126 100 174 100 174 112L168 ${h.waistY}H132Z" fill="${d.bodice}" stroke="#C95B7B" stroke-width="2"/>
-        <!-- 蓬度變化裙擺 -->
-        <path d="M130 ${h.waistY}C${leftHemX + 16} ${h.waistY + 44} ${leftHemX} ${h.hemY - 18} ${leftHemX} ${h.hemY}Q150 ${h.hemY + 22} ${rightHemX} ${h.hemY}C${rightHemX} ${h.hemY - 18} ${rightHemX - 16} ${h.waistY + 44} 170 ${h.waistY}Z" fill="${d.skirt}" stroke="#C95B7B" stroke-width="2"/>
-        ${petticoatDash}
-        <!-- 荷葉邊波浪線 -->
-        <path d="M${leftHemX + 8} ${h.hemY - 16}Q112 ${h.hemY} 150 ${h.hemY - 16}Q188 ${h.hemY} ${rightHemX - 8} ${h.hemY - 16}" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
-        <!-- 腰間蝴蝶結 -->
-        <path d="M150 ${h.waistY}C134 ${h.waistY - 18} 108 ${h.waistY - 12} 114 ${h.waistY + 8}C118 ${h.waistY + 20} 138 ${h.waistY + 12} 150 ${h.waistY + 4}C162 ${h.waistY + 12} 182 ${h.waistY + 20} 186 ${h.waistY + 8}C192 ${h.waistY - 12} 166 ${h.waistY - 18} 150 ${h.waistY}Z" fill="${d.ribbon}" stroke="#C95B7B" stroke-width="1.5"/>
-        <circle cx="150" cy="${h.waistY + 2}" r="5.5" fill="#FFF9FB" stroke="#C95B7B" stroke-width="1.4"/>
-        <text x="150" y="370" text-anchor="middle" fill="#6B535E" font-size="12" font-weight="700">${h.label} × ${p.label}</text>
-      </svg>
-    `;
+  // 學生證正背面 3D 翻面
+  if (studentIdSlot) {
+    studentIdSlot.addEventListener("click", () => {
+      studentIdSlot.classList.toggle("is-flipped");
+    });
   }
 
-  function renderMirror() {
-    const d = DRESS_DATA[state.dress];
-    const h = HEIGHT_DATA[state.height];
-    const p = PUFF_DATA[state.puff];
-
-    stage.innerHTML = buildMirrorSvg();
-    captionEl.innerHTML = `正在預覽：<strong>${d.name}</strong>｜${VIEW_LABELS[state.view]}`;
-    fabricEl.innerHTML = `<strong>布料與材質：</strong>${d.fabric}`;
-    stitchEl.innerHTML = `<strong>縫線與裙撐：</strong>${d.stitch}（目前搭配：${p.petticoatNote}）`;
-    fitEl.innerHTML = `<strong>身形比例建議：</strong>${h.advice}`;
+  function findCardById(cardId) {
+    return ALL_CARDS.find((c) => c.id === cardId) || null;
   }
 
-  function syncControlButtons(controlName, value) {
-    optionBtns.forEach((btn) => {
-      if (btn.getAttribute("data-control") === controlName) {
-        btn.classList.toggle("is-selected", btn.getAttribute("data-value") === value);
+  function playDropAnimation(card) {
+    if (!arcadeStageBox || !droppedCardEl) return;
+    arcadeStageBox.classList.remove("is-dispensing");
+    droppedCardEl.classList.remove("is-dropping");
+    void arcadeStageBox.offsetWidth;
+
+    droppedCardEl.innerHTML = `<img src="${card.img}" alt="${card.setName} ${card.slotLabel} 卡片">`;
+    arcadeStageBox.classList.add("is-dispensing");
+    droppedCardEl.classList.add("is-dropping");
+  }
+
+  function drawRandomCard() {
+    const unowned = ALL_CARDS.filter((c) => !ownedIds.has(c.id));
+    const pool = unowned.length > 0 ? unowned : ALL_CARDS;
+    const picked = pool[Math.floor(Math.random() * pool.length)];
+    ownedIds.add(picked.id);
+    playDropAnimation(picked);
+    renderDeck();
+    return picked;
+  }
+
+  function grantPresetSet(setId) {
+    const setInfo = SETS[setId];
+    if (!setInfo || isDispensing) return;
+    const setCards = ALL_CARDS.filter((c) => c.setId === setId);
+    isDispensing = true;
+
+    setCards.forEach((card, idx) => {
+      setTimeout(() => {
+        ownedIds.add(card.id);
+        playDropAnimation(card);
+        renderDeck();
+        if (idx === setCards.length - 1) {
+          isDispensing = false;
+        }
+      }, idx * 360);
+    });
+  }
+
+  function placeCardInSlot(cardId) {
+    const card = findCardById(cardId);
+    if (!card) return;
+    slottedCards[card.slot] = card;
+    renderSlots();
+    renderDeck();
+    evaluateCoord(true);
+  }
+
+  function removeSlot(slotKey) {
+    if (!slottedCards[slotKey]) return;
+    slottedCards[slotKey] = null;
+    renderSlots();
+    renderDeck();
+    evaluateCoord(false);
+  }
+
+  function renderSlots() {
+    SLOTS_META.forEach(({ key, label, eng }) => {
+      const btn = slotButtons[key];
+      if (!btn) return;
+      const card = slottedCards[key];
+
+      if (card) {
+        btn.classList.add("is-filled");
+        btn.innerHTML = `<img class="slot-card-img" src="${card.img}" alt="${card.setName} ${label}"><span class="holo-sheen"></span>`;
+        btn.title = `點擊卸下：${card.setName}（${label}）`;
+      } else {
+        btn.classList.remove("is-filled");
+        btn.innerHTML = `<span class="pedestal-slot-hint">${label}<br>${eng}</span>`;
+        btn.title = `點擊或拖曳放入 ${label} 卡`;
       }
     });
   }
 
-  optionBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const control = btn.getAttribute("data-control");
-      const value = btn.getAttribute("data-value");
-      if (!control || !value) return;
+  function evaluateCoord(autoLaunchAppeal) {
+    const placed = Object.values(slottedCards).filter(Boolean);
+    const count = placed.length;
 
-      state[control] = value;
-      syncControlButtons(control, value);
-      renderMirror();
+    pedestalBoard.classList.remove("is-complete");
+    if (btnTriggerAppeal) btnTriggerAppeal.hidden = true;
+
+    if (count < 4) {
+      statusText.innerHTML = `目前已嵌入 <strong>${count} / 4</strong> 張卡片，點擊或拖曳下方閃卡放進菱形卡槽吧！`;
+      return;
+    }
+
+    const firstSetId = placed[0].setId;
+    const isFullMatch = placed.every((c) => c.setId === firstSetId);
+
+    if (isFullMatch) {
+      const matchedSet = SETS[firstSetId];
+      pedestalBoard.classList.add("is-complete");
+      unlockedSets.add(firstSetId);
+      statusText.innerHTML = `✨ 湊齊完整套裝：<strong>${matchedSet.name}</strong>！已觸發 Special Appeal！`;
+      if (btnTriggerAppeal) {
+        btnTriggerAppeal.hidden = false;
+        btnTriggerAppeal.onclick = () => openAppealModal(matchedSet);
+      }
+      updateDeckHeaderCount();
+      if (autoLaunchAppeal) {
+        setTimeout(() => openAppealModal(matchedSet), 320);
+      }
+    } else {
+      statusText.innerHTML = `🎀 完成 <strong>4 / 4 自由混搭造型</strong>！若將 4 格換成「同一系列」即可發動 Special Appeal 舞台變身。`;
+    }
+  }
+
+  function openAppealModal(setInfo) {
+    if (!appealModal || !appealTitle || !appealSubtitle || !appealCraftNote || !appealDressImg) return;
+    currentAppealSet = setInfo;
+    showingCabinet = false;
+
+    // 重置幕簾動畫
+    const curtains = appealModal.querySelectorAll(".appeal-curtain");
+    curtains.forEach((curtain) => {
+      curtain.style.animation = "none";
+      void curtain.offsetWidth;
+      curtain.style.animation = "";
     });
-  });
 
-  loadDressBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const dressId = btn.getAttribute("data-load-dress");
-      if (!dressId || !DRESS_DATA[dressId]) return;
+    appealBadge.textContent = "Special Appeal Unlocked!";
+    appealTitle.textContent = setInfo.appealName;
+    appealSubtitle.textContent = `變身完裝：${setInfo.name}`;
+    appealCraftNote.textContent = setInfo.craft;
+    appealDressImg.src = setInfo.dressImg;
+    appealDressImg.alt = `${setInfo.name} 變身完裝立繪`;
 
-      state.dress = dressId;
-      syncControlButtons("dress", dressId);
-      renderMirror();
-      if (mirrorSection) {
-        mirrorSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (btnToggleCabinet) {
+      btnToggleCabinet.hidden = !setInfo.cabinetImg;
+      btnToggleCabinet.textContent = "切換動畫禮服展示櫥窗";
+    }
+
+    if (appealUnlockList) {
+      appealUnlockList.innerHTML = Object.values(SETS)
+        .map((s) => {
+          const isUnlocked = unlockedSets.has(s.id);
+          return `<span class="tag-badge ${isUnlocked ? s.tagClass : ""}" style="${isUnlocked ? "" : "opacity: 0.45; background: #EFEAEF;"}">${isUnlocked ? "★ " : "🔒 "}${s.name.split("（")[0]}</span>`;
+        })
+        .join("");
+    }
+
+    appealModal.classList.add("is-open");
+    appealModal.setAttribute("aria-hidden", "false");
+    if (appealCloseBtn) appealCloseBtn.focus();
+  }
+
+  function closeAppealModal() {
+    if (!appealModal) return;
+    appealModal.classList.remove("is-open");
+    appealModal.setAttribute("aria-hidden", "true");
+  }
+
+  if (btnToggleCabinet) {
+    btnToggleCabinet.addEventListener("click", () => {
+      if (!currentAppealSet || !currentAppealSet.cabinetImg || !appealDressImg) return;
+      showingCabinet = !showingCabinet;
+      appealDressImg.src = showingCabinet ? currentAppealSet.cabinetImg : currentAppealSet.dressImg;
+      btnToggleCabinet.textContent = showingCabinet ? "切回星宮莓變身立繪" : "切換動畫禮服展示櫥窗";
+    });
+  }
+
+  if (appealCloseBtn && appealModal) {
+    appealCloseBtn.addEventListener("click", closeAppealModal);
+    appealModal.addEventListener("click", (e) => {
+      if (e.target === appealModal) closeAppealModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && appealModal.classList.contains("is-open")) {
+        closeAppealModal();
+      }
+    });
+  }
+
+  function updateDeckHeaderCount() {
+    if (!deckCountText) return;
+    deckCountText.textContent = `已收藏 ${ownedIds.size} / ${ALL_CARDS.length} 張｜已解鎖 Special Appeal：${unlockedSets.size} / ${Object.keys(SETS).length} 套`;
+  }
+
+  function renderDeck() {
+    updateDeckHeaderCount();
+    const cardsToRender = ALL_CARDS.filter((card) => {
+      if (!ownedIds.has(card.id)) return false;
+      return currentDeckFilter === "all" || card.slot === currentDeckFilter;
+    });
+
+    deckGrid.innerHTML = "";
+    cardsToRender.forEach((card) => {
+      const isSlotted = slottedCards[card.slot] && slottedCards[card.slot].id === card.id;
+      const el = document.createElement("article");
+      el.className = `holo-card${isSlotted ? " is-slotted" : ""}`;
+      el.setAttribute("draggable", "true");
+      el.setAttribute("data-card-id", card.id);
+      el.innerHTML = `
+        <div class="holo-card-media${card.slot === "acc" ? " holo-card-media--acc" : ""}">
+          <img src="${card.img}" alt="${card.setName} ${card.slotLabel} 偶活卡" loading="lazy">
+          <span class="holo-sheen" aria-hidden="true"></span>
+        </div>
+        <div class="holo-card-meta">
+          <span class="tag-badge ${card.tagClass}">${card.slotLabel}</span>
+          <span>${isSlotted ? "✓ 已在卡槽" : "3D 閃卡"}</span>
+        </div>
+        <h4 class="holo-card-title">${card.setName.split("（")[0]}</h4>
+        <button class="btn ${isSlotted ? "btn-secondary" : "btn-primary"} btn-slot-action" type="button">
+          ${isSlotted ? "從菱形台卸下" : "放上菱形卡槽"}
+        </button>
+      `;
+
+      // CSS 3D 鼠標傾斜追蹤 + 全像反光
+      el.addEventListener("pointermove", (e) => {
+        const rect = el.getBoundingClientRect();
+        const px = (e.clientX - rect.left) / rect.width;
+        const py = (e.clientY - rect.top) / rect.height;
+        const rx = (0.5 - py) * 16;
+        const ry = (px - 0.5) * 18;
+        el.style.setProperty("--rx", `${rx.toFixed(2)}deg`);
+        el.style.setProperty("--ry", `${ry.toFixed(2)}deg`);
+        el.style.setProperty("--mx", `${(px * 100).toFixed(1)}%`);
+        el.style.setProperty("--my", `${(py * 100).toFixed(1)}%`);
+      });
+
+      el.addEventListener("pointerleave", () => {
+        el.style.setProperty("--rx", "0deg");
+        el.style.setProperty("--ry", "0deg");
+      });
+
+      // HTML5 原生拖曳放入菱形卡槽
+      el.addEventListener("dragstart", (e) => {
+        if (e.dataTransfer) {
+          e.dataTransfer.setData("text/plain", card.id);
+          e.dataTransfer.effectAllowed = "copy";
+        }
+      });
+
+      // 一鍵點擊放入／卸下
+      const actionBtn = el.querySelector(".btn-slot-action");
+      if (actionBtn) {
+        actionBtn.addEventListener("click", () => {
+          if (isSlotted) {
+            removeSlot(card.slot);
+          } else {
+            placeCardInSlot(card.id);
+          }
+        });
+      }
+
+      deckGrid.appendChild(el);
+    });
+  }
+
+  // 菱形卡槽點擊卸下 & 拖曳放置事件
+  Object.entries(slotButtons).forEach(([slotKey, btn]) => {
+    if (!btn) return;
+    btn.addEventListener("click", () => removeSlot(slotKey));
+
+    btn.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      btn.classList.add("is-drag-over");
+    });
+
+    btn.addEventListener("dragleave", () => {
+      btn.classList.remove("is-drag-over");
+    });
+
+    btn.addEventListener("drop", (e) => {
+      e.preventDefault();
+      btn.classList.remove("is-drag-over");
+      const cardId = e.dataTransfer ? e.dataTransfer.getData("text/plain") : "";
+      const card = findCardById(cardId);
+      if (card && card.slot === slotKey) {
+        placeCardInSlot(card.id);
+      } else if (card) {
+        statusText.innerHTML = `💡 <strong>${card.slotLabel}</strong> 卡片請放進對應的「${card.slotLabel}」菱形卡槽，或直接點卡片上的「放上菱形卡槽」自動對位喔！`;
       }
     });
   });
 
-  renderMirror();
+  if (btnDrawOne) {
+    btnDrawOne.addEventListener("click", () => {
+      if (!isDispensing) drawRandomCard();
+    });
+  }
+
+  if (btnDrawFour) {
+    btnDrawFour.addEventListener("click", () => {
+      if (isDispensing) return;
+      isDispensing = true;
+      for (let i = 0; i < 4; i += 1) {
+        setTimeout(() => {
+          drawRandomCard();
+          if (i === 3) isDispensing = false;
+        }, i * 360);
+      }
+    });
+  }
+
+  if (btnGrantPreset && presetSelect) {
+    btnGrantPreset.addEventListener("click", () => {
+      grantPresetSet(presetSelect.value);
+    });
+  }
+
+  if (btnClearSlots) {
+    btnClearSlots.addEventListener("click", () => {
+      slottedCards.top = null;
+      slottedCards.bottom = null;
+      slottedCards.shoes = null;
+      slottedCards.acc = null;
+      renderSlots();
+      renderDeck();
+      evaluateCoord(false);
+    });
+  }
+
+  deckFilterBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      currentDeckFilter = btn.getAttribute("data-deck-filter") || "all";
+      deckFilterBtns.forEach((b) => b.classList.remove("is-active"));
+      btn.classList.add("is-active");
+      renderDeck();
+    });
+  });
+
+  presetJumpBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const setId = btn.getAttribute("data-preset-jump");
+      if (!setId || !SETS[setId]) return;
+      if (presetSelect) presetSelect.value = setId;
+      const arcadeSection = document.getElementById("arcade-stage");
+      if (arcadeSection) arcadeSection.scrollIntoView({ behavior: "smooth", block: "start" });
+      grantPresetSet(setId);
+    });
+  });
+
+  // 支援從首頁帶 ?preset=xxx 直接發放體驗套裝
+  const urlParams = new URLSearchParams(window.location.search);
+  const presetParam = urlParams.get("preset");
+  if (presetParam && SETS[presetParam]) {
+    if (presetSelect) presetSelect.value = presetParam;
+    ALL_CARDS.filter((c) => c.setId === presetParam).forEach((c) => ownedIds.add(c.id));
+  }
+
+  renderSlots();
+  renderDeck();
+  evaluateCoord(false);
 }
 
 /* --------------------------------------------------------------------------

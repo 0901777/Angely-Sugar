@@ -202,6 +202,13 @@ textarea {
   color: var(--color-cta);
 }
 
+.brand-logo-img {
+  height: 46px;
+  width: auto;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
 .brand-logo-mark {
   width: 42px;
   height: 42px;
@@ -416,6 +423,18 @@ textarea {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+.portrait-photo {
+  background: radial-gradient(circle at 50% 45%, #FFFFFF 0%, #FFF7FA 65%, #EAF7FE 100%);
+  padding: 0.55rem;
+}
+
+.portrait-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: calc(var(--radius-inner) - 6px);
 }
 
 .ribbon-corner-badge {
@@ -1075,8 +1094,13 @@ textarea.form-control {
 
   .hero-grid,
   .fitting-mirror-shell,
-  .contact-layout {
+  .contact-layout,
+  .arcade-arena {
     grid-template-columns: 1fr;
+  }
+
+  .card-deck-grid {
+    grid-template-columns: repeat(3, 1fr);
   }
 
   .hero-visual-card {
@@ -1128,8 +1152,18 @@ textarea.form-control {
   .grid-4,
   .grid-3,
   .grid-2,
-  .footer-grid {
+  .footer-grid,
+  .appeal-body {
     grid-template-columns: 1fr;
+  }
+
+  .card-deck-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .arcade-arena,
+  .card-deck-panel {
+    padding: 1.25rem;
   }
 
   .fitting-mirror-shell,
@@ -1173,3 +1207,454 @@ textarea.form-control {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ==========================================================================
+   偶活街機掉卡 × CSS 3D 閃卡 × 4 格菱形卡片感應台 (services.html)
+   ========================================================================== */
+.arcade-arena {
+  display: grid;
+  grid-template-columns: 0.88fr 1.12fr;
+  gap: 2rem;
+  align-items: start;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.96), rgba(255, 238, 245, 0.9), rgba(230, 246, 255, 0.92));
+  border-radius: 30px;
+  border: 2px solid var(--color-primary);
+  box-shadow: var(--shadow-soft);
+  padding: 2rem;
+}
+
+.arcade-machine-panel,
+.pedestal-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  align-items: center;
+}
+
+.panel-title-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 1.05rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  border: 1.5px solid var(--color-primary);
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--color-cta);
+  box-shadow: 0 4px 12px rgba(247, 178, 196, 0.2);
+}
+
+.arcade-stage-box {
+  position: relative;
+  width: min(100%, 310px);
+  padding: 1rem 0.75rem 1.8rem;
+  border-radius: 26px;
+  background: radial-gradient(circle at 50% 42%, #FFFFFF 0%, #FFEAF2 65%, #E0F3FE 100%);
+  border: 2px dashed rgba(247, 178, 196, 0.75);
+  display: flex;
+  justify-content: center;
+}
+
+.arcade-machine-img {
+  width: 100%;
+  max-width: 245px;
+  filter: drop-shadow(0 16px 26px rgba(107, 83, 94, 0.2));
+  transition: transform 0.25s ease;
+}
+
+.arcade-stage-box.is-dispensing .arcade-machine-img {
+  animation: machineHop 0.45s ease;
+}
+
+@keyframes machineHop {
+  0%, 100% { transform: translateY(0); }
+  35% { transform: translateY(-6px) scale(1.015); }
+  70% { transform: translateY(2px); }
+}
+
+/* 街機左下角「卡片出口」掉卡位置 */
+.arcade-drop-zone {
+  position: absolute;
+  left: 28%;
+  top: 84%;
+  width: 108px;
+  transform: translate(-50%, -15%);
+  pointer-events: none;
+  z-index: 6;
+  perspective: 800px;
+}
+
+.arcade-dropped-card {
+  width: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 14px 28px rgba(201, 91, 123, 0.35), 0 0 18px rgba(181, 226, 250, 0.8);
+  opacity: 0;
+}
+
+.arcade-dropped-card.is-dropping {
+  animation: cardDropOut 0.95s cubic-bezier(0.22, 1.15, 0.36, 1) forwards;
+}
+
+@keyframes cardDropOut {
+  0% {
+    opacity: 0;
+    transform: translateY(-22px) scale(0.22) rotateX(65deg) rotateZ(-10deg);
+  }
+  45% {
+    opacity: 1;
+    transform: translateY(18px) scale(0.95) rotateX(12deg) rotateZ(4deg);
+  }
+  75% {
+    opacity: 1;
+    transform: translateY(8px) scale(1.06) rotateX(0deg) rotateZ(-2deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(14px) scale(1) rotateX(0deg) rotateZ(0deg);
+  }
+}
+
+.arcade-controls {
+  width: 100%;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.preset-row {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.preset-row select {
+  flex: 1 1 180px;
+  padding: 0.65rem 0.9rem;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--color-primary);
+  background: var(--color-surface);
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+/* 菱形 4 格卡片感應底座 */
+.pedestal-board {
+  position: relative;
+  width: min(100%, 490px);
+  aspect-ratio: 810 / 868;
+  border-radius: 26px;
+  background: radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.96) 0%, rgba(255, 232, 242, 0.75) 60%, rgba(214, 240, 255, 0.7) 100%);
+  border: 2px solid rgba(247, 178, 196, 0.65);
+  box-shadow: inset 0 0 28px rgba(247, 178, 196, 0.25);
+  overflow: hidden;
+}
+
+.pedestal-board.is-complete {
+  box-shadow: 0 0 36px rgba(247, 178, 196, 0.65), inset 0 0 36px rgba(255, 224, 150, 0.55);
+  border-color: var(--color-cta);
+}
+
+.pedestal-base-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(0 12px 24px rgba(107, 83, 94, 0.18));
+}
+
+.pedestal-slot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border-radius: 10px;
+  border: 2px dashed rgba(201, 91, 123, 0.65);
+  background: rgba(255, 249, 251, 0.62);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  z-index: 4;
+}
+
+.pedestal-slot--vertical {
+  width: 12.2%;
+  aspect-ratio: 217 / 313;
+}
+
+.pedestal-slot--id {
+  left: 50%;
+  top: 25.5%;
+  width: 11.4%;
+  aspect-ratio: 541 / 768;
+  border-style: solid;
+  border-color: rgba(255, 215, 130, 0.9);
+  perspective: 600px;
+  background: transparent;
+}
+
+.id-flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pedestal-slot--id.is-flipped .id-flip-inner {
+  transform: rotateY(180deg);
+}
+
+.id-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.id-face--back {
+  transform: rotateY(180deg);
+}
+
+.pedestal-slot--top {
+  left: 34.4%;
+  top: 47.2%;
+}
+
+.pedestal-slot--bottom {
+  left: 50%;
+  top: 47.2%;
+}
+
+.pedestal-slot--shoes {
+  left: 65.6%;
+  top: 47.2%;
+}
+
+.pedestal-slot--acc {
+  left: 50%;
+  top: 64.8%;
+  width: 17%;
+  aspect-ratio: 313 / 217;
+}
+
+.pedestal-slot-hint {
+  font-size: clamp(0.55rem, 1.1vw, 0.72rem);
+  font-weight: 700;
+  color: var(--color-cta);
+  text-align: center;
+  line-height: 1.15;
+  padding: 0.15rem;
+}
+
+.pedestal-slot.is-filled {
+  border-style: solid;
+  border-color: #FFFFFF;
+  box-shadow: 0 0 16px rgba(247, 178, 196, 0.9), 0 6px 14px rgba(107, 83, 94, 0.25);
+  background: #FFFFFF;
+}
+
+.pedestal-slot.is-drag-over {
+  transform: translate(-50%, -50%) scale(1.14);
+  border-color: var(--color-cta);
+  box-shadow: 0 0 22px rgba(181, 226, 250, 0.95);
+}
+
+.pedestal-slot img.slot-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.coord-status-box {
+  width: 100%;
+  background: var(--color-surface);
+  border-radius: 20px;
+  border: 1.5px dashed var(--color-primary);
+  padding: 1rem 1.2rem;
+  text-align: center;
+}
+
+.coord-status-box p {
+  margin: 0 0 0.75rem;
+  font-size: 0.94rem;
+}
+
+/* CSS 3D 閃閃發光卡牌庫 */
+.card-deck-panel {
+  margin-top: 2rem;
+  background: var(--color-surface);
+  border-radius: 28px;
+  border: 2px solid var(--color-border);
+  box-shadow: var(--shadow-soft);
+  padding: 1.75rem;
+}
+
+.deck-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.card-deck-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.15rem;
+}
+
+.holo-card {
+  position: relative;
+  background: var(--color-secondary);
+  border-radius: 18px;
+  border: 2px solid rgba(247, 178, 196, 0.65);
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  cursor: grab;
+  transform-style: preserve-3d;
+  transform: perspective(750px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.18s ease-out, box-shadow 0.25s ease, border-color 0.25s ease;
+  box-shadow: 0 10px 22px rgba(247, 178, 196, 0.22);
+}
+
+.holo-card:hover {
+  box-shadow: 0 18px 34px rgba(201, 91, 123, 0.28), 0 0 20px rgba(181, 226, 250, 0.5);
+  border-color: var(--color-cta);
+}
+
+.holo-card.is-slotted {
+  border-color: var(--color-cta);
+  background: linear-gradient(160deg, #FFF3F7, #EDF8FE);
+}
+
+.holo-card-media {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #FFFFFF;
+  aspect-ratio: 217 / 313;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.holo-card-media--acc {
+  aspect-ratio: 313 / 217;
+  margin-block: auto;
+}
+
+.holo-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+/* CSS 3D 雷射全像反光遮罩 */
+.holo-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.72) 0%, rgba(181, 226, 250, 0.35) 26%, rgba(247, 178, 196, 0.25) 48%, transparent 72%),
+    linear-gradient(125deg, transparent 25%, rgba(255, 255, 255, 0.45) 45%, rgba(223, 204, 242, 0.4) 55%, rgba(199, 239, 224, 0.4) 65%, transparent 80%);
+  mix-blend-mode: screen;
+  opacity: 0.45;
+  transition: opacity 0.25s ease;
+}
+
+.holo-card:hover .holo-sheen {
+  opacity: 0.95;
+}
+
+.holo-card-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.holo-card-title {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.3;
+}
+
+.holo-card .btn-slot-action {
+  padding: 0.45rem 0.75rem;
+  font-size: 0.8rem;
+  width: 100%;
+}
+
+/* Special Appeal 變身換裝舞台彈窗 */
+.appeal-dialog {
+  width: min(100%, 760px);
+  background: linear-gradient(160deg, #FFF9FB 0%, #FFEAF2 55%, #E4F5FE 100%);
+  border-radius: 30px;
+  border: 3px solid var(--color-primary);
+  box-shadow: 0 28px 65px rgba(107, 83, 94, 0.35), 0 0 40px rgba(247, 178, 196, 0.75);
+  padding: 1.85rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.appeal-curtain {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 52%;
+  background: linear-gradient(90deg, #E26B8E, #F7B2C4);
+  z-index: 10;
+  pointer-events: none;
+}
+
+.appeal-curtain--left {
+  left: 0;
+  animation: curtainLeftOpen 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.appeal-curtain--right {
+  right: 0;
+  animation: curtainRightOpen 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes curtainLeftOpen {
+  0% { transform: translateX(0); opacity: 1; }
+  100% { transform: translateX(-105%); opacity: 0; }
+}
+
+@keyframes curtainRightOpen {
+  0% { transform: translateX(0); opacity: 1; }
+  100% { transform: translateX(105%); opacity: 0; }
+}
+
+.appeal-body {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 1.5rem;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+.appeal-unlock-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.75rem;
+}
+
